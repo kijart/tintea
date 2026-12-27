@@ -7,6 +7,9 @@ Status: early development.
 ## Features
 
 - **Combine:** starts from a paint, a hex code or a colour picker, and suggests complementary, split complementary, analogous, triad, tetrad and monochromatic combinations.
+- **Transition:** mixes two colours like paint, in 3 to 9 steps. When the middle would turn muddy, it suggests a paint to go through.
+- **Shade and light:** shadows and highlights that also shift the hue, rather than only adding black or white.
+- **Greys:** any palette or ramp can be viewed in greys to compare its values.
 - **Real paints:** lists the closest paints for every colour, from more than 11,000 paints of 34 brands, with an optional brand filter.
 - **My paints:** a list of the paints at hand, added from the catalogue. Suggestions can be limited to them.
 - **Equivalents:** the closest paints in other brands for any opaque paint.
@@ -24,6 +27,7 @@ Clearing the browser data also deletes the list of owned paints. Settings can ex
 ## Limitations
 
 - Colours on screen are approximate. Paint finish, lighting and screen calibration all change the result, so testing on a spare surface is recommended.
+- Mixes and their proportions are estimates based on the screen colour of each paint, not recipes. Real pigments differ in strength and opacity.
 - Catalogue colours come from a community project and may contain errors. Entries that look wrong are never suggested, but can still be found by searching.
 - Metallic and transparent paints are left out of suggestions, because a flat swatch does not represent them. They are recognised by their name and range, so a few may be missed.
 
