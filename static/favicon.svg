@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 10 72 72">
+  <defs>
+    <path id="drop" d="M0 -34C0 -34 -21 -9 -21 9a21 21 0 0 0 42 0C21 -9 0 -34 0 -34z"/>
+    <clipPath id="left"><use href="#drop" x="36" y="50"/></clipPath>
+  </defs>
+  <use href="#drop" x="36" y="50" fill="#F2B632"/>
+  <use href="#drop" x="60" y="50" fill="#2F6FDE"/>
+  <g clip-path="url(#left)"><use href="#drop" x="60" y="50" fill="#2E9E6B"/></g>
+</svg>

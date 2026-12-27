@@ -1,0 +1,51 @@
+import { expect, test } from '@playwright/test';
+import { expectAccessible } from './accessibility';
+
+test('navigates between sections and marks the current one', async ({ page }) => {
+	await page.goto('./');
+	const nav = page.getByRole('navigation');
+	await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+	for (const name of ['Combine', 'Settings']) {
+		await nav.getByRole('link', { name }).click();
+		await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+		await expect(nav.locator('[aria-current="page"]')).toHaveText(name);
+	}
+});
+
+test('keeps the chosen language after a reload', async ({ page }) => {
+	await page.goto('./settings/');
+	await page.getByRole('radio', { name: 'Español' }).check();
+	await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+	await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible();
+	await page.reload();
+	await expect(page.getByRole('radio', { name: 'Español' })).toBeChecked();
+	await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+});
+
+test('keeps the chosen theme after a reload', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'light' });
+	await page.goto('./settings/');
+	await expect(page.getByRole('radio', { name: 'System' })).toBeChecked();
+	await page.getByRole('radio', { name: 'Dark' }).check();
+	await expect(page.locator('html')).toHaveClass(/dark/);
+	await page.reload();
+	await expect(page.locator('html')).toHaveClass(/dark/);
+	await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked();
+});
+
+test('lets keyboard users skip the navigation', async ({ page }) => {
+	await page.goto('./');
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+	await page.keyboard.press('Tab');
+	await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page.getByRole('main')).toBeFocused();
+});
+
+for (const path of ['./', './combine/', './settings/']) {
+	test(`${path} has no accessibility violations`, async ({ page }) => {
+		await page.goto(path);
+		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+		await expectAccessible(page);
+	});
+}

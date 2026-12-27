@@ -1,4 +1,24 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"app_tagline": "Colours that work together"
+	"app_tagline": "Colours that work together",
+	"nav_label": "Main",
+	"nav_home": "Home",
+	"nav_combine": "Combine",
+	"nav_settings": "Settings",
+	"skip_to_content": "Skip to content",
+	"settings_language": "Language",
+	"settings_theme": "Theme",
+	"theme_system": "System",
+	"theme_light": "Light",
+	"theme_dark": "Dark",
+	"about_title": "About",
+	"about_purpose": "Tintea suggests colours that work together, using a painter’s colour wheel, and finds the closest real paints.",
+	"about_accuracy": "Colours on screen are approximate. Testing on a spare surface before painting is always a good idea.",
+	"about_privacy": "There are no accounts, cookies or analytics. Everything stays on this device and works offline.",
+	"about_brands": "Brand names only identify the paints. Tintea is not affiliated with any manufacturer.",
+	"about_source": "Source code",
+	"about_licences": "Data and licences",
+	"update_available": "A new version is available.",
+	"update_action": "Update",
+	"dismiss": "Dismiss"
 }

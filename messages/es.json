@@ -1,4 +1,24 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"app_tagline": "Colores que casan bien"
+	"app_tagline": "Colores que casan bien",
+	"nav_label": "Principal",
+	"nav_home": "Inicio",
+	"nav_combine": "Combinar",
+	"nav_settings": "Ajustes",
+	"skip_to_content": "Saltar al contenido",
+	"settings_language": "Idioma",
+	"settings_theme": "Tema",
+	"theme_system": "Sistema",
+	"theme_light": "Claro",
+	"theme_dark": "Oscuro",
+	"about_title": "Acerca de",
+	"about_purpose": "Tintea propone colores que casan entre sí, con una rueda de color de pintor, y busca las pinturas reales más parecidas.",
+	"about_accuracy": "Los colores en pantalla son aproximados. Siempre conviene hacer una prueba antes de pintar.",
+	"about_privacy": "Sin cuentas, cookies ni analítica. Todo se queda en este dispositivo y funciona sin conexión.",
+	"about_brands": "Las marcas solo sirven para identificar las pinturas. Tintea no tiene relación con ningún fabricante.",
+	"about_source": "Código fuente",
+	"about_licences": "Datos y licencias",
+	"update_available": "Hay una versión nueva.",
+	"update_action": "Actualizar",
+	"dismiss": "Descartar"
 }

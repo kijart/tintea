@@ -20,7 +20,8 @@
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright install chromium && playwright test",
 		"verify": "npm run lint && npm run check && npm run test:unit -- --run && npm run test:e2e",
-		"catalogue:import": "tsx scripts/import-catalogue.ts"
+		"catalogue:import": "tsx scripts/import-catalogue.ts",
+		"icons": "pwa-assets-generator"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
