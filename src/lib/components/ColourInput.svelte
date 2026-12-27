@@ -1,0 +1,100 @@
+<script lang="ts">
+	import { Combobox } from 'bits-ui';
+	import { catalogue } from '#lib/catalogue/catalogue.svelte.js';
+	import { searchPaints } from '#lib/catalogue/search.js';
+	import { parseHex, type Hex } from '#lib/colour/convert.js';
+	import { m } from '#lib/paraglide/messages.js';
+	import Swatch from './Swatch.svelte';
+
+	let { value, onchange }: { value: Hex | null; onchange: (hex: Hex) => void } = $props();
+
+	const id = $props.id();
+	let query = $state('');
+	let open = $state(false);
+	const typedHex = $derived(parseHex(query));
+	const found = $derived(searchPaints(query, catalogue.paints));
+
+	/** Opens the list for pasted text too: by default only key presses do. */
+	function search(text: string) {
+		query = text;
+		open = text.trim() !== '';
+	}
+
+	function select(selected: string) {
+		const hex = parseHex(selected) ?? found.find((paint) => paint.id === selected)?.hex;
+		if (hex) onchange(hex);
+	}
+</script>
+
+{#snippet option(hex: Hex, name: string, detail: string)}
+	<Swatch {hex} class="size-8" />
+	<span class="min-w-0">
+		<span class="block font-medium">{name}</span>
+		{#if detail}<span class="block text-muted-foreground">{detail}</span>{/if}
+	</span>
+{/snippet}
+
+<div class="flex items-end gap-3">
+	<div class="min-w-0 grow">
+		<label for="{id}-search" class="mb-2 block font-medium">{m.colour_input_label()}</label>
+		<Combobox.Root type="single" allowDeselect={false} bind:open onValueChange={select}>
+			<Combobox.Input
+				id="{id}-search"
+				oninput={(event) => search(event.currentTarget.value)}
+				placeholder={m.colour_input_placeholder()}
+				autocomplete="off"
+				autocapitalize="off"
+				spellcheck="false"
+				class="h-11 w-full rounded-lg border border-input bg-background px-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+			/>
+			{#if query.trim()}
+				<Combobox.Portal>
+					<Combobox.Content
+						sideOffset={4}
+						class="z-50 max-h-[min(20rem,var(--bits-combobox-content-available-height))] w-(--bits-combobox-anchor-width) overflow-y-auto rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-md"
+					>
+						{#if typedHex}
+							<Combobox.Item
+								value={typedHex}
+								label={typedHex}
+								class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md p-2 data-highlighted:bg-muted"
+							>
+								{@render option(typedHex, typedHex, '')}
+							</Combobox.Item>
+						{/if}
+						{#each found as paint (paint.id)}
+							<Combobox.Item
+								value={paint.id}
+								label={paint.name}
+								class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md p-2 data-highlighted:bg-muted"
+							>
+								{@render option(
+									paint.hex,
+									paint.name,
+									[
+										paint.brand,
+										paint.set,
+										paint.code,
+										paint.kind !== 'opaque' && m.swatch_not_representative()
+									]
+										.filter(Boolean)
+										.join(' · ')
+								)}
+							</Combobox.Item>
+						{/each}
+						{#if !typedHex && found.length === 0}
+							<p class="p-3 text-muted-foreground">{m.colour_input_no_results()}</p>
+						{/if}
+					</Combobox.Content>
+				</Combobox.Portal>
+			{/if}
+		</Combobox.Root>
+	</div>
+	<input
+		type="color"
+		aria-label={m.colour_picker_label()}
+		value={value ?? '#808080'}
+		onchange={(event) => select(event.currentTarget.value)}
+		class="size-11 shrink-0 cursor-pointer rounded-lg border bg-background p-1"
+	/>
+</div>
