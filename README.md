@@ -1,8 +1,27 @@
 # Tintea
 
-Offline-first web app that helps painters choose colours that work together, mapped to real paints.
+Web app that helps painters choose colours that work together, mapped to real paints. It works offline and is available in English and Spanish.
 
 Status: early development.
+
+## Features
+
+- **Combine:** starts from a paint, a hex code or a colour picker, and suggests complementary, split complementary, analogous, triad, tetrad and monochromatic combinations.
+- **Real paints:** lists the closest paints for every colour, from more than 11,000 paints of 34 brands, with an optional brand filter.
+- **Palette of the day:** a new combination every day, and random ones on demand.
+- **Installable:** once loaded, everything works without a connection.
+
+Combinations use a painter's colour wheel, where red opposes green and blue opposes orange, rather than the wheel used for light on screens.
+
+## Privacy
+
+There are no accounts, cookies, analytics or third-party requests. Preferences stay in the browser.
+
+## Limitations
+
+- Colours on screen are approximate. Paint finish, lighting and screen calibration all change the result, so testing on a spare surface is recommended.
+- Catalogue colours come from a community project and may contain errors. Entries that look wrong are never suggested, but can still be found by searching.
+- Metallic and transparent paints are never suggested, because a flat swatch does not represent them.
 
 ## Development
 
@@ -13,12 +32,22 @@ npm install
 npm run dev
 ```
 
-| Script           | Purpose                                     |
-| ---------------- | ------------------------------------------- |
-| `npm run dev`    | Start the development server                |
-| `npm run build`  | Create the static site in `build/`          |
-| `npm run verify` | Run linting, type checks, tests and a build |
-| `npm run format` | Format the code                             |
+| Script                     | Purpose                                                |
+| -------------------------- | ------------------------------------------------------ |
+| `npm run dev`              | Start the development server                           |
+| `npm run build`            | Create the static site in `build/`                     |
+| `npm run verify`           | Run linting, type checks, unit tests and browser tests |
+| `npm run format`           | Format the code                                        |
+| `npm run catalogue:import` | Regenerate the paint catalogue                         |
+| `npm run icons`            | Regenerate the app icons from `static/icon.svg`        |
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for languages, paint corrections and conventions.
+
+## Credits
+
+Paint data comes from [miniature-paints](https://github.com/Arcturus5404/miniature-paints). Licences of all bundled work are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Brand and product names belong to their owners. Tintea is not affiliated with any paint manufacturer.
 
 ## Licence
 

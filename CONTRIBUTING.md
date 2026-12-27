@@ -1,0 +1,47 @@
+# Contributing
+
+Issues and pull requests are welcome.
+
+## Setup
+
+Requires Node.js 24 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run verify` runs every check and must pass before a pull request. The first run downloads the browser used by the tests.
+
+## Project layout
+
+| Path                 | Contents                                                                   |
+| -------------------- | -------------------------------------------------------------------------- |
+| `src/lib/colour/`    | Colour conversion, painter's wheel, harmonies and palettes, without any UI |
+| `src/lib/catalogue/` | Paint loading, matching and search                                         |
+| `src/lib/components` | Interface components. Those in `ui/` are copied from shadcn-svelte         |
+| `scripts/`           | Catalogue import and its rules                                             |
+| `messages/`          | One file of texts per language                                             |
+
+## Adding a language
+
+1. Copy `messages/en.json` to `messages/<locale>.json` and translate the values.
+2. Add the locale to `locales` in `project.inlang/settings.json`.
+3. Add its name to the language options in `src/routes/settings/+page.svelte`.
+4. Import the file in `src/lib/messages.test.ts`, which checks that no text is missing.
+
+## Correcting a paint
+
+`static/catalogue.json` is generated and must not be edited by hand.
+
+1. Add an entry to `scripts/overrides.json`, keyed by the paint identifier (`brand/range/code/name`).
+2. Run `npm run catalogue:import`.
+3. Commit both files, and mention the source of the correction in the pull request.
+
+Paint identifiers are permanent, so changes to their format are not accepted.
+
+## Conventions
+
+- Code, documentation and commits are written in English.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/) with a single-line message.
+- Changes in behaviour include a test.
