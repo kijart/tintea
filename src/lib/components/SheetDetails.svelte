@@ -12,6 +12,7 @@
 	import OnlyMineSwitch from './OnlyMineSwitch.svelte';
 	import PaintMatches from './PaintMatches.svelte';
 	import Swatch from './Swatch.svelte';
+	import UnsavedNotice from './UnsavedNotice.svelte';
 	import { Button } from './ui/button/index.js';
 
 	let { hex, paint }: { hex: Hex; paint: IndexedPaint | null } = $props();
@@ -28,11 +29,12 @@
 				type="checkbox"
 				checked={inventory.owned.has(paint.id)}
 				disabled={inventory.status === 'loading'}
-				onchange={() => void inventory.toggle(paint.id)}
+				onchange={(event) => void inventory.set(paint.id, event.currentTarget.checked)}
 				class="size-5 accent-foreground"
 			/>
 			<span class="font-medium">{m.paint_owned()}</span>
 		</label>
+		<UnsavedNotice />
 	{/if}
 	<div class="flex flex-wrap items-center gap-3">
 		{#if paint}<span class="font-mono">{hex}</span>{/if}

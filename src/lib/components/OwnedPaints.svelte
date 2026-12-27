@@ -23,9 +23,9 @@
 		[...new Set([...inventory.owned, ...removed])].filter((id) => !known.has(id)).sort()
 	);
 
-	function toggle(id: string) {
-		if (inventory.owned.has(id)) removed.add(id);
-		void inventory.toggle(id);
+	function toggle(id: string, owned: boolean) {
+		if (!owned) removed.add(id);
+		void inventory.set(id, owned);
 	}
 </script>
 
@@ -46,7 +46,7 @@
 				<h2 class="mb-2 text-lg font-semibold">{brand}</h2>
 				<ul class="grid gap-1 lg:grid-cols-2">
 					{#each paints as paint (paint.id)}
-						<PaintRow {paint} ontoggle={() => toggle(paint.id)} />
+						<PaintRow {paint} ontoggle={(owned: boolean) => toggle(paint.id, owned)} />
 					{/each}
 				</ul>
 			</section>
@@ -66,7 +66,7 @@
 								<input
 									type="checkbox"
 									checked={inventory.owned.has(id)}
-									onchange={() => toggle(id)}
+									onchange={(event) => toggle(id, event.currentTarget.checked)}
 									class="size-5 shrink-0 accent-foreground"
 								/>
 								<span class="min-w-0 text-sm break-words">{id}</span>

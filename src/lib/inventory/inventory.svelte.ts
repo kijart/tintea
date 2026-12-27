@@ -1,67 +1,59 @@
 import { SvelteSet } from 'svelte/reactivity';
+import { apply, noChanges, read, write } from './changes';
 import { openInventoryDatabase, type InventoryDatabase } from './database';
+
+type Channel = Pick<BroadcastChannel, 'onmessage' | 'postMessage'>;
 
 /**
  * Paints owned by the person using the app. Only identifiers are kept, including those that a
  * newer catalogue no longer has.
  */
 export class Inventory {
-	/** `unsaved`: storage failed, so changes last until the page closes. */
+	/** `unsaved`: storage failed, so changes last until the page closes or storage recovers. */
 	status = $state<'loading' | 'ready' | 'unsaved'>('loading');
 	readonly #owned = new SvelteSet<string>();
 	readonly #open: () => Promise<InventoryDatabase>;
+	readonly #channel: Channel | undefined;
 	#database: Promise<InventoryDatabase> | undefined;
 	#queue = Promise.resolve();
+	/** Changes that storage does not have yet. */
+	#pending = noChanges();
 
-	constructor(open: () => Promise<InventoryDatabase>) {
+	/** The channel tells other tabs that the saved paints have changed. */
+	constructor(open: () => Promise<InventoryDatabase>, channel?: Channel) {
 		this.#open = open;
+		this.#channel = channel;
+		if (channel) channel.onmessage = () => void this.load();
 	}
 
 	get owned(): ReadonlySet<string> {
 		return this.#owned;
 	}
 
-	/** Also picks up changes made in other tabs. */
+	/** Also picks up changes made in other tabs, and saves those that failed before. */
 	load(): Promise<void> {
-		return this.#enqueue(async () => {
-			const saved = await this.#stored((database) => database.getAllKeys('owned'));
-			if (saved) this.#show(saved);
-		});
+		return this.#enqueue(() => this.#sync());
 	}
 
-	toggle(id: string): Promise<void> {
-		return this.#enqueue(async () => {
-			if (this.#owned.has(id)) {
-				await this.#stored((database) => database.delete('owned', id));
-				this.#owned.delete(id);
-			} else {
-				await this.#add([id]);
-			}
-		});
+	set(id: string, owned: boolean): Promise<void> {
+		return this.#change([id], owned);
 	}
 
 	add(ids: readonly string[]): Promise<void> {
-		return this.#enqueue(() => this.#add(ids));
+		return this.#change(ids, true);
 	}
 
 	replace(ids: readonly string[]): Promise<void> {
+		return this.#change(ids, true, true);
+	}
+
+	#change(ids: readonly string[], owned: boolean, replace = false): Promise<void> {
 		return this.#enqueue(async () => {
-			if (this.#owned.size === 0 && ids.length) requestPersistence();
-			await this.#stored((database) => write(database, ids, true));
-			this.#show(ids);
+			if (owned && ids.length && this.#owned.size === 0) requestPersistence();
+			if (replace) this.#pending = noChanges(true);
+			for (const id of ids) this.#pending.owned.set(id, owned);
+			await this.#sync();
 		});
-	}
-
-	async #add(ids: readonly string[]) {
-		const added = ids.filter((id) => !this.#owned.has(id));
-		if (this.#owned.size === 0 && added.length) requestPersistence();
-		await this.#stored((database) => write(database, added, false));
-		for (const id of added) this.#owned.add(id);
-	}
-
-	#show(ids: readonly string[]) {
-		this.#owned.clear();
-		for (const id of ids) this.#owned.add(id);
 	}
 
 	/** One change at a time, so that a refresh never overwrites a change in progress. */
@@ -69,37 +61,47 @@ export class Inventory {
 		return (this.#queue = this.#queue.then(change));
 	}
 
-	/** After the first failure storage is left alone and the app goes on in memory. */
-	async #stored<T>(action: (database: InventoryDatabase) => Promise<T>): Promise<T | undefined> {
-		if (this.status === 'unsaved') return undefined;
+	async #sync() {
+		const changes = this.#pending;
+		const changed = changes.replace || changes.owned.size > 0;
 		try {
-			const result = await action(await (this.#database ??= this.#open()));
+			const saved = await this.#stored((database) =>
+				changed ? write(database, changes) : read(database)
+			);
+			this.#pending = noChanges();
 			this.status = 'ready';
-			return result;
+			this.#show(saved);
+			if (changed) this.#channel?.postMessage(null);
 		} catch (error) {
 			console.error(error);
 			this.status = 'unsaved';
-			return undefined;
+			this.#show(apply(this.#owned, changes));
 		}
 	}
-}
 
-async function write(database: InventoryDatabase, ids: readonly string[], clear: boolean) {
-	const transaction = database.transaction('owned', 'readwrite');
-	// Rejects when aborted below, where the original error is the useful one.
-	transaction.done.catch(() => undefined);
-	try {
-		if (clear) await transaction.store.clear();
-		const addedAt = new Date().toISOString();
-		for (const id of ids) await transaction.store.put({ id, addedAt });
-		await transaction.done;
-	} catch (error) {
+	/** Browsers can drop a connection, so a failure is retried once with a new one. */
+	async #stored<T>(action: (database: InventoryDatabase) => Promise<T>): Promise<T> {
 		try {
-			transaction.abort();
+			return await action(await (this.#database ??= this.#open()));
 		} catch {
-			// Already finished.
+			const previous = this.#database;
+			this.#database = undefined;
+			void previous?.then(
+				(database) => database.close(),
+				() => undefined
+			);
 		}
-		throw error;
+		try {
+			return await action(await (this.#database = this.#open()));
+		} catch (error) {
+			this.#database = undefined;
+			throw error;
+		}
+	}
+
+	#show(ids: ReadonlySet<string>) {
+		for (const id of [...this.#owned]) if (!ids.has(id)) this.#owned.delete(id);
+		for (const id of ids) this.#owned.add(id);
 	}
 }
 
@@ -108,4 +110,8 @@ function requestPersistence() {
 	void navigator.storage?.persist?.().catch(() => undefined);
 }
 
-export const inventory = new Inventory(openInventoryDatabase);
+export const inventory = new Inventory(
+	openInventoryDatabase,
+	// An open channel would keep the build, which runs in Node, from finishing.
+	typeof window === 'undefined' ? undefined : new BroadcastChannel('tintea')
+);

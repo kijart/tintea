@@ -3,6 +3,7 @@
 	import { createBackup, readBackup, type BackupError } from '#lib/inventory/backup.js';
 	import { inventory } from '#lib/inventory/inventory.svelte.js';
 	import { m } from '#lib/paraglide/messages.js';
+	import UnsavedNotice from './UnsavedNotice.svelte';
 	import { Button } from './ui/button/index.js';
 
 	/** Far above any real inventory. */
@@ -83,6 +84,7 @@
 		{m.backup_title()}
 	</h2>
 	<p>{m.backup_hint()}</p>
+	<UnsavedNotice />
 	<p role="status" class="text-sm text-muted-foreground">
 		{m.paints_count({ count: inventory.owned.size })}
 	</p>

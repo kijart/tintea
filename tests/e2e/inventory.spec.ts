@@ -109,3 +109,15 @@ test('has no accessibility violations in the paint details', async ({ page }) =>
 	await expect(equivalents(page).getByRole('listitem').first()).toBeVisible();
 	await expectAccessible(page);
 });
+
+test('moves the focus into the sheet when it opens', async ({ page }) => {
+	await page.goto('./combine/?c=960c09');
+	await results(page)
+		.getByRole('button', { name: /Mephiston Red/ })
+		.first()
+		.click();
+	await expect(sheet(page)).toBeVisible();
+	await expect
+		.poll(() => sheet(page).evaluate((dialog) => dialog.contains(document.activeElement)))
+		.toBe(true);
+});

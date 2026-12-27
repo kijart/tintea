@@ -17,13 +17,11 @@
 
 	let query = $state('');
 	const known = $derived(catalogue.brands.find((name) => name === brand) ?? '');
-	const found = $derived(searchPaints(query, catalogue.paints, LIMIT));
-	const ranges = $derived(
-		groupBy(
-			catalogue.paints.filter((paint) => paint.brand === known),
-			({ set }) => set
-		)
+	const available = $derived(
+		known ? catalogue.paints.filter((paint) => paint.brand === known) : catalogue.paints
 	);
+	const found = $derived(searchPaints(query, available, LIMIT));
+	const ranges = $derived(groupBy(available, ({ set }) => set));
 </script>
 
 {#if catalogue.status === 'ready'}

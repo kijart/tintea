@@ -11,10 +11,10 @@
 	interface Props {
 		paint: IndexedPaint;
 		/** Defaults to changing the inventory. */
-		ontoggle?: () => void;
+		ontoggle?: (owned: boolean) => void;
 	}
 
-	let { paint, ontoggle = () => void inventory.toggle(paint.id) }: Props = $props();
+	let { paint, ontoggle = (owned) => void inventory.set(paint.id, owned) }: Props = $props();
 </script>
 
 <li class="flex items-center gap-1">
@@ -25,7 +25,7 @@
 			type="checkbox"
 			checked={inventory.owned.has(paint.id)}
 			disabled={inventory.status === 'loading'}
-			onchange={ontoggle}
+			onchange={(event) => ontoggle(event.currentTarget.checked)}
 			class="size-5 shrink-0 accent-foreground"
 		/>
 		<Swatch hex={paint.hex} class="size-9" />

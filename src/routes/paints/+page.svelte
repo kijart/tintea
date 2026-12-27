@@ -4,7 +4,7 @@
 	import CatalogueBrowser from '#lib/components/CatalogueBrowser.svelte';
 	import CatalogueError from '#lib/components/CatalogueError.svelte';
 	import OwnedPaints from '#lib/components/OwnedPaints.svelte';
-	import { inventory } from '#lib/inventory/inventory.svelte.js';
+	import UnsavedNotice from '#lib/components/UnsavedNotice.svelte';
 	import { cataloguePath } from '#lib/paints.js';
 	import { m } from '#lib/paraglide/messages.js';
 
@@ -37,9 +37,7 @@
 
 <div class="mt-6 space-y-6">
 	<CatalogueError />
-	{#if inventory.status === 'unsaved'}
-		<p role="alert" class="rounded-lg border p-4 text-sm">{m.paints_unsaved()}</p>
-	{/if}
+	<UnsavedNotice />
 	{#if browsing}
 		<CatalogueBrowser brand={page.url.searchParams.get('brand')} />
 	{:else}

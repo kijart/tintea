@@ -98,3 +98,31 @@ test('has nothing to export without paints', async ({ page }) => {
 	await page.goto('./settings/');
 	await expect(section(page).getByRole('button', { name: 'Export' })).toBeDisabled();
 });
+
+test('counts paints added in another window before replacing', async ({ page, context }) => {
+	await page.goto('./settings/');
+	await expect(section(page).getByText('Paints: 0')).toBeVisible();
+	const other = await context.newPage();
+	await other.goto('./paints/?view=catalogue');
+	await other.getByRole('searchbox', { name: 'Search paints' }).fill('70.957');
+	await other.getByRole('checkbox', { name: /^Flat Red/ }).check();
+
+	await expect(section(page).getByText('Paints: 1')).toBeVisible();
+	await choose(page, backup(MEPHISTON_RED));
+	await section(page).getByRole('button', { name: 'Replace my paints' }).click();
+	await expect(section(page).getByText('Paints that will be removed: 1')).toBeVisible();
+});
+
+test('warns when imported paints cannot be saved', async ({ page }) => {
+	await page.addInitScript(() => {
+		indexedDB.open = () => {
+			throw new DOMException('Blocked', 'SecurityError');
+		};
+	});
+	await page.goto('./settings/');
+	await expect(section(page).getByText(/cannot be saved/)).toBeVisible();
+	await page.goto('./paints/?view=catalogue');
+	await page.getByRole('searchbox', { name: 'Search paints' }).fill('70.957');
+	await page.getByRole('button', { name: 'Flat Red: details' }).click();
+	await expect(page.getByRole('dialog').getByText(/cannot be saved/)).toBeVisible();
+});

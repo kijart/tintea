@@ -127,3 +127,15 @@ test('has no accessibility violations in either view', async ({ page }) => {
 	await expect(main(page).getByRole('checkbox')).toHaveCount(1);
 	await expectAccessible(page);
 });
+
+test('a chosen brand also limits the search', async ({ page }) => {
+	await page.goto('./paints/?view=catalogue');
+	await page.getByRole('searchbox', { name: 'Search paints' }).fill('red');
+	const rows = main(page)
+		.getByRole('listitem')
+		.filter({ has: page.getByRole('checkbox') });
+	await expect(rows.filter({ hasNotText: 'Vallejo' }).first()).toBeVisible();
+	await page.getByRole('combobox', { name: 'Brand' }).selectOption('Vallejo');
+	await expect(rows.first()).toBeVisible();
+	await expect(rows.filter({ hasNotText: 'Vallejo' })).toHaveCount(0);
+});

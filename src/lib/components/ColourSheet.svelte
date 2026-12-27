@@ -37,7 +37,7 @@
 			</Sheet.Content>
 		</Sheet.Root>
 	{:else}
-		<Drawer.Root bind:open={colourSheet.isOpen} shouldScaleBackground={false}>
+		<Drawer.Root bind:open={colourSheet.isOpen} autoFocus shouldScaleBackground={false}>
 			<Drawer.Content aria-describedby={undefined}>
 				<Drawer.Title bind:ref={title} tabindex={-1} class={headingClass}>{heading}</Drawer.Title>
 				{#key colourSheet.paint?.id ?? colourSheet.hex}
