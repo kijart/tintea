@@ -1,0 +1,89 @@
+{
+	"citadel-colour/air//ironbreaker": {
+		"kind": "metallic"
+	},
+	"citadel-colour/air//leadbelcher": {
+		"kind": "metallic"
+	},
+	"citadel-colour/base//iron-warriors": {
+		"kind": "metallic"
+	},
+	"citadel-colour/base//leadbelcher": {
+		"kind": "metallic"
+	},
+	"citadel-colour/base//retributor-armour": {
+		"kind": "metallic"
+	},
+	"citadel-colour/base//screaming-bell": {
+		"kind": "metallic"
+	},
+	"citadel-colour/dry//golden-griffon": {
+		"kind": "metallic"
+	},
+	"citadel-colour/dry//necron-compound": {
+		"kind": "metallic"
+	},
+	"citadel-colour/dry//sigmarite": {
+		"kind": "metallic"
+	},
+	"citadel-colour/foundation-discontinued//chainmail": {
+		"kind": "metallic"
+	},
+	"citadel-colour/foundation-discontinued//tin-bitz": {
+		"kind": "metallic"
+	},
+	"citadel-colour/layer//brass-scorpion": {
+		"kind": "metallic"
+	},
+	"citadel-colour/layer//canoptek-alloy": {
+		"kind": "metallic"
+	},
+	"citadel-colour/layer//ironbreaker": {
+		"kind": "metallic"
+	},
+	"citadel-colour/spray//leadbelcher": {
+		"kind": "metallic"
+	},
+	"citadel-colour/spray//retributor-armour": {
+		"kind": "metallic"
+	},
+	"citadel-colour/technical//ardcoat": {
+		"exclude": true
+	},
+	"citadel-colour/technical//stormshield": {
+		"exclude": true
+	},
+	"vallejo/arte-deco/85-009/dark-yellow": {
+		"reviewed": true
+	},
+	"vallejo/game-color/72-053/chainmail": {
+		"kind": "metallic"
+	},
+	"vallejo/game-color/72-060/tinny-tin": {
+		"kind": "metallic"
+	},
+	"vallejo/mecha-color/69-813/oil-stains-gloss": {
+		"exclude": true
+	},
+	"vallejo/mecha-color/69-814/fuel-stains-gloss": {
+		"exclude": true
+	},
+	"vallejo/mecha-color/69-817/petrol-spills-gloss": {
+		"exclude": true
+	},
+	"vallejo/mecha-color/69-818/brown-engine-soot-matt": {
+		"exclude": true
+	},
+	"vallejo/mecha-color/69-821/rust-texture-matt": {
+		"exclude": true
+	},
+	"vallejo/model-color/70-800/gunmetal-blue": {
+		"kind": "metallic"
+	},
+	"vallejo/model-color/70-834/natural-wood-grain": {
+		"kind": "transparent"
+	},
+	"vallejo/premium-airbrush-color/62-040/phosphorescent": {
+		"kind": "transparent"
+	}
+}
