@@ -67,6 +67,18 @@ describe('closestPaints', () => {
 		expect(closestPaints('#e02020', paints, { ids: new Set() })).toEqual([]);
 	});
 
+	it('prefers the owned copy of a paint sold in several ranges', () => {
+		const twin = { ...paints[0], id: 'vallejo/game-color/72-957/flat-red', set: 'Game Color' };
+		const options = { limit: 20, prefer: new Set([twin.id]) };
+		const ids = (matches: ReturnType<typeof closestPaints>) => matches.map(({ paint }) => paint.id);
+		for (const list of [
+			[paints[0], twin],
+			[twin, paints[0]]
+		]) {
+			expect(ids(closestPaints(paints[0].hex, list, options))).toEqual([twin.id]);
+		}
+	});
+
 	it('leaves out a brand', () => {
 		const matches = closestPaints('#e02020', paints, { excludeBrand: 'Vallejo', limit: 20 });
 		expect(new Set(matches.map(({ paint }) => paint.brand))).toEqual(new Set(['Citadel Colour']));

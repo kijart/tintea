@@ -8,13 +8,7 @@
 	import Swatch from './Swatch.svelte';
 	import { Button } from './ui/button/index.js';
 
-	interface Props {
-		paint: IndexedPaint;
-		/** Defaults to changing the inventory. */
-		ontoggle?: (owned: boolean) => void;
-	}
-
-	let { paint, ontoggle = (owned) => void inventory.set(paint.id, owned) }: Props = $props();
+	let { paint }: { paint: IndexedPaint } = $props();
 </script>
 
 <li class="flex items-center gap-1">
@@ -25,7 +19,7 @@
 			type="checkbox"
 			checked={inventory.owned.has(paint.id)}
 			disabled={inventory.status === 'loading'}
-			onchange={(event) => ontoggle(event.currentTarget.checked)}
+			onchange={(event) => void inventory.set(paint.id, event.currentTarget.checked)}
 			class="size-5 shrink-0 accent-foreground"
 		/>
 		<Swatch hex={paint.hex} class="size-9" />

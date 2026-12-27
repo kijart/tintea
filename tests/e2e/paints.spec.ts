@@ -139,3 +139,43 @@ test('a chosen brand also limits the search', async ({ page }) => {
 	await expect(rows.first()).toBeVisible();
 	await expect(rows.filter({ hasNotText: 'Vallejo' })).toHaveCount(0);
 });
+
+test('a paint removed from its details stays listed until leaving', async ({ page }) => {
+	await ownPaints(page, [MEPHISTON_RED, FLAT_RED]);
+	await page.goto('./paints/');
+	const details = page.getByRole('button', { name: 'Flat Red: details' });
+	await details.click();
+	await page.getByRole('dialog').getByRole('checkbox', { name: 'In my paints' }).uncheck();
+	await expect(page.getByText('Paints: 1')).toBeAttached();
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog')).toBeHidden();
+	await expect(details).toBeFocused();
+	await expect(page.getByRole('checkbox', { name: /^Flat Red/ })).not.toBeChecked();
+	await page.reload();
+	await expect(main(page).getByRole('checkbox')).toHaveCount(1);
+});
+
+test('searching owned paints finds unavailable ones', async ({ page }) => {
+	await ownPaints(page, ['gone/range//old-paint', MEPHISTON_RED]);
+	await page.goto('./paints/');
+	const search = page.getByRole('searchbox', { name: 'Search paints' });
+	await search.fill('old paint');
+	await expect(main(page).getByRole('checkbox')).toHaveCount(1);
+	await expect(page.getByRole('checkbox', { name: 'gone/range//old-paint' })).toBeVisible();
+	await expect(page.getByText('No paints found')).toBeHidden();
+	await search.fill('mephiston');
+	await expect(page.getByRole('checkbox', { name: /^Mephiston Red/ })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Unavailable' })).toBeHidden();
+	await search.fill('zzzz');
+	await expect(page.getByText('No paints found')).toBeVisible();
+});
+
+test('going back to the catalogue keeps its ranges open', async ({ page }) => {
+	await page.goto('./paints/?view=catalogue&brand=Citadel%20Colour');
+	await openRange(page, 'Base');
+	await page.getByRole('button', { name: 'Mephiston Red: details' }).click();
+	await page.getByRole('link', { name: 'Combine this colour' }).click();
+	await expect(page.getByRole('heading', { level: 1, name: 'Combine' })).toBeVisible();
+	await page.goBack();
+	await expect(page.getByRole('checkbox', { name: /^Mephiston Red/ })).toBeVisible();
+});

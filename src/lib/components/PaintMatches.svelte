@@ -22,6 +22,7 @@
 		closestPaints(hex, catalogue.paints, {
 			limit,
 			excludeBrand,
+			prefer: inventory.owned,
 			...(onlyMine.on ? { ids: inventory.owned } : { brands: brandFilter.selected })
 		})
 	);

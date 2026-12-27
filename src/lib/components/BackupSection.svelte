@@ -1,6 +1,21 @@
+<script lang="ts" module>
+	import type { BackupError } from '#lib/inventory/backup.js';
+
+	type ImportError = BackupError | 'tooLarge' | 'unreadable';
+
+	/** Outside the component because changing the language draws it again. */
+	const pending = $state<{ error: ImportError | null; ids: string[] | null; confirming: boolean }>({
+		error: null,
+		ids: null,
+		confirming: false
+	});
+</script>
+
 <script lang="ts">
+	import { beforeNavigate } from '$app/navigation';
+	import { tick } from 'svelte';
 	import { catalogue } from '#lib/catalogue/catalogue.svelte.js';
-	import { createBackup, readBackup, type BackupError } from '#lib/inventory/backup.js';
+	import { createBackup, readBackup } from '#lib/inventory/backup.js';
 	import { inventory } from '#lib/inventory/inventory.svelte.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import UnsavedNotice from './UnsavedNotice.svelte';
@@ -9,34 +24,29 @@
 	/** Far above any real inventory. */
 	const MAX_BYTES = 5 * 1024 * 1024;
 
-	const errors: Record<BackupError | 'tooLarge', () => string> = {
+	const errors: Record<ImportError, () => string> = {
 		notJson: m.backup_error_not_json,
 		notTintea: m.backup_error_not_tintea,
 		newerVersion: m.backup_error_newer,
 		invalid: m.backup_error_invalid,
-		tooLarge: m.backup_error_too_large
+		tooLarge: m.backup_error_too_large,
+		unreadable: m.backup_error_unreadable
 	};
 
-	let error = $state<BackupError | 'tooLarge' | null>(null);
-	let imported = $state.raw<string[] | null>(null);
-	let confirming = $state(false);
 	let preview = $state<HTMLElement | null>(null);
 	let title = $state<HTMLElement | null>(null);
 
-	const added = $derived(imported?.filter((id) => !inventory.owned.has(id)).length ?? 0);
+	const added = $derived(pending.ids?.filter((id) => !inventory.owned.has(id)).length ?? 0);
 	const removed = $derived.by(() => {
-		const kept = new Set(imported);
+		const kept = new Set(pending.ids);
 		return [...inventory.owned].filter((id) => !kept.has(id)).length;
 	});
 	const unavailable = $derived.by(() => {
 		const known = new Set(catalogue.paints.map(({ id }) => id));
-		return imported?.filter((id) => !known.has(id)).length ?? 0;
+		return pending.ids?.filter((id) => !known.has(id)).length ?? 0;
 	});
 
-	// Each step replaces the controls that had the focus.
-	$effect(() => {
-		if (imported) preview?.focus();
-	});
+	beforeNavigate(() => finish(false));
 
 	function exportPaints() {
 		const now = new Date();
@@ -59,22 +69,29 @@
 		if (!file) return;
 		finish(false);
 		const result =
-			file.size > MAX_BYTES ? { error: 'tooLarge' as const } : readBackup(await file.text());
+			file.size > MAX_BYTES
+				? { error: 'tooLarge' as const }
+				: await file.text().then(readBackup, () => ({ error: 'unreadable' as const }));
 		// Allows the same file to be chosen again.
 		input.value = '';
-		if ('error' in result) error = result.error;
-		else imported = result.ids;
+		if ('error' in result) {
+			pending.error = result.error;
+			return;
+		}
+		pending.ids = result.ids;
+		await tick();
+		preview?.focus();
 	}
 
 	async function apply(change: (ids: string[]) => Promise<void>) {
-		if (imported) await change(imported);
+		if (pending.ids) await change($state.snapshot(pending.ids));
 		finish(true);
 	}
 
 	function finish(focus: boolean) {
-		error = null;
-		imported = null;
-		confirming = false;
+		pending.error = null;
+		pending.ids = null;
+		pending.confirming = false;
 		if (focus) title?.focus();
 	}
 </script>
@@ -107,10 +124,10 @@
 	</div>
 
 	<div role="alert">
-		{#if error}<p class="rounded-lg border p-4 text-sm">{errors[error]()}</p>{/if}
+		{#if pending.error}<p class="rounded-lg border p-4 text-sm">{errors[pending.error]()}</p>{/if}
 	</div>
 
-	{#if imported}
+	{#if pending.ids}
 		<div
 			bind:this={preview}
 			role="group"
@@ -119,8 +136,8 @@
 			class="space-y-4 rounded-xl border p-4 outline-none"
 		>
 			<div id="backup-preview" class="text-sm">
-				<p class="font-medium">{m.backup_total({ count: imported.length })}</p>
-				{#if confirming}
+				<p class="font-medium">{m.backup_total({ count: pending.ids.length })}</p>
+				{#if pending.confirming}
 					<p>{m.backup_removed({ count: removed })}</p>
 				{:else}
 					<p>{m.backup_new({ count: added })}</p>
@@ -130,7 +147,7 @@
 				{/if}
 			</div>
 			<div class="flex flex-wrap gap-2">
-				{#if confirming}
+				{#if pending.confirming}
 					<Button onclick={() => apply((ids) => inventory.replace(ids))}>
 						{m.backup_replace_confirm()}
 					</Button>
@@ -139,7 +156,7 @@
 					<Button
 						variant="outline"
 						onclick={() => {
-							confirming = true;
+							pending.confirming = true;
 							preview?.focus();
 						}}
 					>

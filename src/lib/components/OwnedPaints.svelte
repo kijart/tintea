@@ -7,31 +7,37 @@
 	import { inventory } from '#lib/inventory/inventory.svelte.js';
 	import { cataloguePath } from '#lib/paints.js';
 	import { m } from '#lib/paraglide/messages.js';
+	import { fold } from '#lib/text.js';
 	import PaintRow from './PaintRow.svelte';
 	import SearchField from './SearchField.svelte';
 	import { Button } from './ui/button/index.js';
 
 	let query = $state('');
-	/** Paints removed here stay listed, unchecked, so that a mistake is easy to undo. */
-	const removed = new SvelteSet<string>();
+	/** Paints removed meanwhile stay listed, unchecked, so that a mistake is easy to undo. */
+	const seen = new SvelteSet<string>();
+	$effect(() => {
+		for (const id of inventory.owned) seen.add(id);
+	});
 
-	const isListed = (id: string) => inventory.owned.has(id) || removed.has(id);
+	const isListed = (id: string) => inventory.owned.has(id) || seen.has(id);
 	const listed = $derived(catalogue.paints.filter(({ id }) => isListed(id)));
 	const found = $derived(query.trim() ? searchPaints(query, listed, Infinity) : listed);
 	const known = $derived(new Set(listed.map(({ id }) => id)));
 	const unavailable = $derived(
-		[...new Set([...inventory.owned, ...removed])].filter((id) => !known.has(id)).sort()
+		[...new Set([...inventory.owned, ...seen])].filter((id) => !known.has(id) && matches(id)).sort()
 	);
 
-	function toggle(id: string, owned: boolean) {
-		if (!owned) removed.add(id);
-		void inventory.set(id, owned);
+	/** Only the identifier is left of an unavailable paint. */
+	function matches(id: string) {
+		return fold(query)
+			.split(/\s+/)
+			.every((word) => id.includes(word));
 	}
 </script>
 
 {#if inventory.status === 'loading' || catalogue.status === 'loading' || catalogue.status === 'idle'}
 	<p class="text-muted-foreground">{m.paints_loading()}</p>
-{:else if inventory.owned.size === 0 && removed.size === 0}
+{:else if inventory.owned.size === 0 && seen.size === 0}
 	<div class="space-y-4 rounded-xl border border-dashed p-8 text-center">
 		<p class="font-medium">{m.paints_empty_title()}</p>
 		<p class="text-sm text-muted-foreground">{m.paints_empty_hint()}</p>
@@ -46,16 +52,16 @@
 				<h2 class="mb-2 text-lg font-semibold">{brand}</h2>
 				<ul class="grid gap-1 lg:grid-cols-2">
 					{#each paints as paint (paint.id)}
-						<PaintRow {paint} ontoggle={(owned: boolean) => toggle(paint.id, owned)} />
+						<PaintRow {paint} />
 					{/each}
 				</ul>
 			</section>
 		{:else}
-			{#if query.trim()}
+			{#if query.trim() && unavailable.length === 0}
 				<p class="text-muted-foreground">{m.colour_input_no_results()}</p>
 			{/if}
 		{/each}
-		{#if unavailable.length && !query.trim()}
+		{#if unavailable.length}
 			<section>
 				<h2 class="text-lg font-semibold">{m.paints_unavailable_title()}</h2>
 				<p class="mb-2 text-sm text-muted-foreground">{m.paints_unavailable_hint()}</p>
@@ -66,7 +72,7 @@
 								<input
 									type="checkbox"
 									checked={inventory.owned.has(id)}
-									onchange={(event) => toggle(id, event.currentTarget.checked)}
+									onchange={(event) => void inventory.set(id, event.currentTarget.checked)}
 									class="size-5 shrink-0 accent-foreground"
 								/>
 								<span class="min-w-0 text-sm break-words">{id}</span>

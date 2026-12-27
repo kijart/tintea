@@ -126,3 +126,28 @@ test('warns when imported paints cannot be saved', async ({ page }) => {
 	await page.getByRole('button', { name: 'Flat Red: details' }).click();
 	await expect(page.getByRole('dialog').getByText(/cannot be saved/)).toBeVisible();
 });
+
+test('says when a file cannot be read', async ({ page }) => {
+	await page.addInitScript(() => {
+		File.prototype.text = () => Promise.reject(new DOMException('Gone', 'NotReadableError'));
+	});
+	await page.goto('./settings/');
+	await choose(page, backup(FLAT_RED));
+	await expect(section(page).getByRole('alert')).toContainText('could not be read');
+});
+
+test('changing the language keeps the import preview, and leaving discards it', async ({
+	page
+}) => {
+	await page.goto('./settings/');
+	await choose(page, backup(FLAT_RED));
+	await expect(section(page).getByText('Paints in the file: 1')).toBeVisible();
+	await page.getByText('Español', { exact: true }).click();
+	await expect(page.getByText('Pinturas en el archivo: 1')).toBeVisible();
+	await page.getByText('English', { exact: true }).click();
+	await expect(section(page).getByText('Paints in the file: 1')).toBeVisible();
+	await page.getByRole('link', { name: 'Home' }).click();
+	await page.getByRole('link', { name: 'Settings' }).click();
+	await expect(section(page)).toBeVisible();
+	await expect(section(page).getByRole('group')).toBeHidden();
+});
