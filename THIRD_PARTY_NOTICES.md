@@ -50,6 +50,7 @@ mode-watcher: Copyright (c) 2024 Hunter Johnston <https://github.com/huntabyte>
 mode-watcher: Copyright (c) 2024 Svecosystem <https://github.com/svecosystem>
 runed: Copyright (c) 2024 Hunter Johnston <https://github.com/huntabyte>
 runed: Copyright (c) 2024 Thomas G. Lopes <https://github.com/tglide>
+spectral.js: Copyright (c) 2025 Ronald van Wijnen
 shadcn-svelte (components in src/lib/components/ui): Copyright (c) 2023 Hunter Johnston
 style-to-object: Copyright (c) 2017 Menglin "Mark" Xu <mark@remarkablemark.org>
 svelte-toolbelt: Copyright (c) 2024 Hunter Johnston <https://github.com/huntabyte>
