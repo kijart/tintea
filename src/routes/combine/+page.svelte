@@ -4,7 +4,7 @@
 	import { page } from '$app/state';
 	import { isNeutral, parseHex, type Hex } from '#lib/colour/convert.js';
 	import { HARMONIES, type Harmony } from '#lib/colour/harmony.js';
-	import { combinePath } from '#lib/combine.js';
+	import { combinePath } from '#lib/tool-paths.js';
 	import BrandFilter from '#lib/components/BrandFilter.svelte';
 	import CatalogueError from '#lib/components/CatalogueError.svelte';
 	import ChoiceGroup from '#lib/components/ChoiceGroup.svelte';

@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { catalogue } from '#lib/catalogue/catalogue.svelte.js';
-	import { closestPaints } from '#lib/catalogue/match.js';
+	import { closestPaints, type Closeness } from '#lib/catalogue/match.js';
 	import { colourSheet } from '#lib/colour-sheet.svelte.js';
 	import type { Hex } from '#lib/colour/convert.js';
 	import { inventory } from '#lib/inventory/inventory.svelte.js';
 	import { closenessLabels, paintDetail } from '#lib/labels.js';
+	import { paintFilter } from '#lib/paint-filter.svelte.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import { brandFilter } from '#lib/preferences/brands.svelte.js';
 	import { onlyMine } from '#lib/preferences/only-mine.svelte.js';
 	import Swatch from './Swatch.svelte';
 
@@ -14,16 +14,18 @@
 		hex: Hex;
 		limit?: number;
 		excludeBrand?: string;
+		within?: Closeness;
 	}
 
-	let { hex, limit = 3, excludeBrand }: Props = $props();
+	let { hex, limit = 3, excludeBrand, within }: Props = $props();
 
 	const matches = $derived(
 		closestPaints(hex, catalogue.paints, {
 			limit,
 			excludeBrand,
+			within,
 			prefer: inventory.owned,
-			...(onlyMine.on ? { ids: inventory.owned } : { brands: brandFilter.selected })
+			...paintFilter.current
 		})
 	);
 </script>

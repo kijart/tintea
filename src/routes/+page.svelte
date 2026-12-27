@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Blend from '@lucide/svelte/icons/blend';
 	import PaletteIcon from '@lucide/svelte/icons/palette';
 	import SwatchBook from '@lucide/svelte/icons/swatch-book';
 	import { dailyPalette, randomPalette, type Palette } from '#lib/colour/palette.js';
@@ -12,6 +13,12 @@
 			label: m.nav_combine(),
 			hint: m.combine_intro(),
 			Icon: PaletteIcon
+		},
+		{
+			href: resolve('transition/'),
+			label: m.nav_transition(),
+			hint: m.transition_intro(),
+			Icon: Blend
 		},
 		{
 			href: resolve('paints/'),

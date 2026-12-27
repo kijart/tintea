@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { colourSheet } from '#lib/colour-sheet.svelte.js';
 	import type { Palette } from '#lib/colour/palette.js';
-	import { combinePath } from '#lib/combine.js';
+	import { combinePath } from '#lib/tool-paths.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { harmonyLabels } from '#lib/labels.js';
 	import { m } from '#lib/paraglide/messages.js';

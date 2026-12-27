@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import Blend from '@lucide/svelte/icons/blend';
 	import House from '@lucide/svelte/icons/house';
 	import Palette from '@lucide/svelte/icons/palette';
 	import Settings from '@lucide/svelte/icons/settings';
@@ -10,6 +11,13 @@
 	const sections = [
 		{ route: '/', href: resolve('/'), label: m.nav_home(), Icon: House },
 		{ route: '/combine', href: resolve('combine/'), label: m.nav_combine(), Icon: Palette },
+		{
+			route: '/transition',
+			href: resolve('transition/'),
+			label: m.nav_transition(),
+			Icon: Blend,
+			wideOnly: true
+		},
 		{ route: '/paints', href: resolve('paints/'), label: m.nav_paints(), Icon: SwatchBook },
 		{ route: '/settings', href: resolve('settings/'), label: m.nav_settings(), Icon: Settings }
 	];
@@ -21,8 +29,8 @@
 >
 	<p class="mb-6 hidden px-3 text-xl font-semibold lg:block" aria-hidden="true">Tintea</p>
 	<ul class="grid auto-cols-fr grid-flow-col lg:grid-flow-row lg:gap-1">
-		{#each sections as { route, href, label, Icon } (route)}
-			<li>
+		{#each sections as { route, href, label, Icon, wideOnly } (route)}
+			<li class={wideOnly ? 'hidden lg:block' : undefined}>
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
 				<a
 					{href}

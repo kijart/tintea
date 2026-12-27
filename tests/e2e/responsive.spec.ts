@@ -4,6 +4,8 @@ const paths = [
 	'./',
 	'./combine/',
 	'./combine/?c=2f6fde&h=tetrad',
+	'./transition/',
+	'./transition/?a=c0282d&b=2e8b57&n=9',
 	'./paints/',
 	'./paints/?view=catalogue&brand=Vallejo',
 	'./settings/'
@@ -19,7 +21,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
 				await page.locator('summary').first().click();
 				await expect(page.getByRole('main').getByRole('checkbox').first()).toBeVisible();
 			}
-			if (path.includes('?c=')) {
+			if (/[?&][ac]=/.test(path)) {
 				await expect(page.getByRole('list', { name: 'Closest paints' }).first()).toBeVisible();
 			}
 			const problems = await page.evaluate(() => {
@@ -28,6 +30,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
 						'a, button, select, summary, label:has(input), input[type=color], input[type=search]'
 					)
 				]
+					.filter((element) => element.checkVisibility())
 					.filter((element) => element.getBoundingClientRect().height < 44)
 					.map((element) => element.outerHTML.slice(0, 120));
 				const overflow = document.documentElement.scrollWidth - window.innerWidth;

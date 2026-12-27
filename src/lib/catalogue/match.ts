@@ -30,6 +30,8 @@ export interface PaintFilter {
 interface MatchOptions extends PaintFilter {
 	limit?: number;
 	excludeBrand?: string;
+	/** Loosest match worth showing. */
+	within?: Closeness;
 	/** Chosen over an identical paint from another range. */
 	prefer?: ReadonlySet<string>;
 }
@@ -44,16 +46,17 @@ export function isSuggestible(paint: IndexedPaint, { brands, ids }: PaintFilter)
 export function closestPaints(
 	hex: Hex,
 	paints: readonly IndexedPaint[],
-	{ limit = 3, excludeBrand, prefer, ...filter }: MatchOptions = {}
+	{ limit = 3, excludeBrand, within = 'approximate', prefer, ...filter }: MatchOptions = {}
 ): Match[] {
 	const target = lab65(hex)!;
+	const limits = LIMITS.slice(0, LIMITS.findIndex(([label]) => label === within) + 1);
 	const best = new Map<string, Match>();
 
 	for (const paint of paints) {
 		if (paint.brand === excludeBrand || !isSuggestible(paint, filter)) continue;
 
 		const distance = difference(target, paint.lab);
-		const closeness = LIMITS.find(([, max]) => distance <= max)?.[0];
+		const closeness = limits.find(([, max]) => distance <= max)?.[0];
 		if (!closeness) continue;
 
 		// The same paint is often sold in several ranges.

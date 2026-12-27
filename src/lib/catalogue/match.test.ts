@@ -79,6 +79,14 @@ describe('closestPaints', () => {
 		}
 	});
 
+	it('can leave out loose matches', () => {
+		const all = closestPaints('#e02020', paints, { limit: 20 });
+		const close = closestPaints('#e02020', paints, { limit: 20, within: 'close' });
+		expect(all.some(({ closeness }) => closeness === 'approximate')).toBe(true);
+		expect(close).toEqual(all.filter(({ closeness }) => closeness !== 'approximate'));
+		expect(close.length).toBeGreaterThan(0);
+	});
+
 	it('leaves out a brand', () => {
 		const matches = closestPaints('#e02020', paints, { excludeBrand: 'Vallejo', limit: 20 });
 		expect(new Set(matches.map(({ paint }) => paint.brand))).toEqual(new Set(['Citadel Colour']));

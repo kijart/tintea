@@ -9,7 +9,14 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import Swatch from './Swatch.svelte';
 
-	let { value, onchange }: { value: Hex | null; onchange: (hex: Hex) => void } = $props();
+	interface Props {
+		value: Hex | null;
+		onchange: (hex: Hex) => void;
+		/** Needed when a page has several inputs. */
+		label?: string;
+	}
+
+	let { value, onchange, label }: Props = $props();
 
 	const id = $props.id();
 	let query = $state('');
@@ -45,7 +52,9 @@
 
 <div class="flex items-end gap-3">
 	<div class="min-w-0 grow">
-		<label for="{id}-search" class="mb-2 block font-medium">{m.colour_input_label()}</label>
+		<label for="{id}-search" class="mb-2 block font-medium">
+			{label ?? m.colour_input_label()}
+		</label>
 		<Combobox.Root
 			type="single"
 			allowDeselect={false}
@@ -115,7 +124,7 @@
 	</div>
 	<input
 		type="color"
-		aria-label={m.colour_picker_label()}
+		aria-label={label ? m.colour_picker_for({ label }) : m.colour_picker_label()}
 		value={value ?? '#808080'}
 		onchange={(event) => void select(event.currentTarget.value)}
 		class="size-11 shrink-0 cursor-pointer rounded-lg border bg-background p-1"

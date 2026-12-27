@@ -12,6 +12,15 @@ test('navigates between sections and marks the current one', async ({ page }) =>
 	}
 });
 
+test('lists every tool on large screens, and four sections on phones', async ({ page }) => {
+	const links = page.getByRole('navigation').getByRole('link');
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await page.goto('./transition/');
+	await expect(links.filter({ hasText: 'Transition' })).toHaveAttribute('aria-current', 'page');
+	await page.setViewportSize({ width: 375, height: 800 });
+	await expect(links).toHaveText(['Home', 'Combine', 'My paints', 'Settings']);
+});
+
 test('keeps the chosen language after a reload', async ({ page }) => {
 	await page.goto('./settings/');
 	await page.getByRole('radio', { name: 'Español' }).check();
