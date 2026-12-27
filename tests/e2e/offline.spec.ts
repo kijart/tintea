@@ -16,6 +16,16 @@ test('works offline, including colour links', async ({ page, context }) => {
 	await expect(
 		page.getByRole('list', { name: 'Closest paints' }).getByRole('listitem').first()
 	).toBeVisible();
+	for (const [path, hex] of [
+		['./transition/?a=c0282d&b=2e8b57&n=3', '#2e8b57'],
+		['./shade/?c=9a1115', '#9a1115']
+	]) {
+		await page.goto(path);
+		await expect(page.getByRole('heading', { level: 3, name: hex })).toBeVisible();
+		await expect(
+			page.getByRole('list', { name: 'Closest paints' }).getByRole('listitem').first()
+		).toBeVisible();
+	}
 	await page.goto('./settings/');
 	await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
 });
@@ -25,7 +35,7 @@ test('makes no third-party requests', async ({ page }) => {
 	page.on('request', (request) => {
 		if (request.url().startsWith('http')) origins.add(new URL(request.url()).origin);
 	});
-	for (const path of ['./', './combine/?c=2f6fde', './settings/']) {
+	for (const path of ['./', './combine/?c=2f6fde', './transition/', './shade/', './settings/']) {
 		await page.goto(path);
 		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 	}
