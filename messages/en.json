@@ -88,5 +88,10 @@
 	"brand": "Brand",
 	"brand_choose": "Choose a brand",
 	"range_owned": "{owned} of {total}",
-	"catalogue_hint": "Choose a brand to see its ranges, or search by name or code."
+	"catalogue_hint": "Choose a brand to see its ranges, or search by name or code.",
+	"paint_owned": "In my paints",
+	"paint_mine": "Mine",
+	"paint_equivalents": "Equivalents in other brands",
+	"paint_no_equivalents": "Metallic and transparent paints have no equivalents here, because the swatch is not representative.",
+	"paint_suspect": "The colour in the catalogue looks wrong, so equivalents would not be reliable."
 }

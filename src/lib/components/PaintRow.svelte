@@ -3,6 +3,7 @@
 	import type { IndexedPaint } from '#lib/catalogue/expand.js';
 	import { colourSheet } from '#lib/colour-sheet.svelte.js';
 	import { inventory } from '#lib/inventory/inventory.svelte.js';
+	import { paintDetail } from '#lib/labels.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import Swatch from './Swatch.svelte';
 	import { Button } from './ui/button/index.js';
@@ -14,8 +15,6 @@
 	}
 
 	let { paint, ontoggle = () => void inventory.toggle(paint.id) }: Props = $props();
-
-	const detail = $derived([paint.brand, paint.set, paint.code].filter(Boolean).join(' · '));
 </script>
 
 <li class="flex items-center gap-1">
@@ -32,14 +31,14 @@
 		<Swatch hex={paint.hex} class="size-9" />
 		<span class="min-w-0 text-sm">
 			<span class="block font-medium">{paint.name}</span>
-			<span class="block text-muted-foreground">{detail}</span>
+			<span class="block text-muted-foreground">{paintDetail(paint)}</span>
 		</span>
 	</label>
 	<Button
 		variant="ghost"
 		size="icon"
 		aria-label={m.paint_details({ name: paint.name })}
-		onclick={() => colourSheet.open(paint.hex)}
+		onclick={() => colourSheet.openPaint(paint)}
 	>
 		<Info aria-hidden="true" />
 	</Button>

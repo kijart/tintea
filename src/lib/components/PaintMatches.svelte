@@ -1,19 +1,27 @@
 <script lang="ts">
 	import { catalogue } from '#lib/catalogue/catalogue.svelte.js';
 	import { closestPaints } from '#lib/catalogue/match.js';
+	import { colourSheet } from '#lib/colour-sheet.svelte.js';
 	import type { Hex } from '#lib/colour/convert.js';
 	import { inventory } from '#lib/inventory/inventory.svelte.js';
-	import { closenessLabels } from '#lib/labels.js';
+	import { closenessLabels, paintDetail } from '#lib/labels.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import { brandFilter } from '#lib/preferences/brands.svelte.js';
 	import { onlyMine } from '#lib/preferences/only-mine.svelte.js';
 	import Swatch from './Swatch.svelte';
 
-	let { hex, limit = 3 }: { hex: Hex; limit?: number } = $props();
+	interface Props {
+		hex: Hex;
+		limit?: number;
+		excludeBrand?: string;
+	}
+
+	let { hex, limit = 3, excludeBrand }: Props = $props();
 
 	const matches = $derived(
 		closestPaints(hex, catalogue.paints, {
 			limit,
+			excludeBrand,
 			...(onlyMine.on ? { ids: inventory.owned } : { brands: brandFilter.selected })
 		})
 	);
@@ -28,17 +36,25 @@
 		{onlyMine.on && inventory.owned.size === 0 ? m.paints_none_owned() : m.paints_none_close()}
 	</p>
 {:else}
-	<ul aria-label={m.paints_closest()} class="space-y-3">
+	<ul aria-label={m.paints_closest()} class="space-y-1">
 		{#each matches as { paint, closeness } (paint.id)}
-			<li class="flex items-center gap-3">
-				<Swatch hex={paint.hex} class="size-9" />
-				<div class="min-w-0 text-sm">
-					<p class="font-medium">{paint.name}</p>
-					<p class="text-muted-foreground">
-						{[paint.brand, paint.set, paint.code].filter(Boolean).join(' · ')}
-					</p>
-					<p class="text-muted-foreground">{closenessLabels[closeness]()}</p>
-				</div>
+			<li>
+				<button
+					type="button"
+					onclick={() => colourSheet.openPaint(paint)}
+					class="-mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-left outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring"
+				>
+					<Swatch hex={paint.hex} class="size-9" />
+					<span class="min-w-0 text-sm">
+						<span class="block font-medium">{paint.name}</span>
+						<span class="block text-muted-foreground">{paintDetail(paint)}</span>
+						<span class="block text-muted-foreground">
+							{closenessLabels[closeness]()}{#if inventory.owned.has(paint.id)}
+								· <span class="font-medium text-foreground">{m.paint_mine()}</span>
+							{/if}
+						</span>
+					</span>
+				</button>
 			</li>
 		{/each}
 	</ul>

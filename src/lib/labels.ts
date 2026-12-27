@@ -1,3 +1,4 @@
+import type { Paint } from './catalogue/types';
 import type { Closeness } from './catalogue/match';
 import type { Harmony } from './colour/harmony';
 import { m } from './paraglide/messages.js';
@@ -16,3 +17,7 @@ export const closenessLabels: Record<Closeness, () => string> = {
 	close: m.closeness_close,
 	approximate: m.closeness_approximate
 };
+
+/** Brand, range and code, without the parts that the catalogue lacks. */
+export const paintDetail = ({ brand, set, code }: Paint) =>
+	[brand, set, code].filter(Boolean).join(' · ');

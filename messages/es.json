@@ -88,5 +88,10 @@
 	"brand": "Marca",
 	"brand_choose": "Elige una marca",
 	"range_owned": "{owned} de {total}",
-	"catalogue_hint": "Elige una marca para ver sus gamas, o busca por nombre o código."
+	"catalogue_hint": "Elige una marca para ver sus gamas, o busca por nombre o código.",
+	"paint_owned": "En mis pinturas",
+	"paint_mine": "Mía",
+	"paint_equivalents": "Equivalentes en otras marcas",
+	"paint_no_equivalents": "Las pinturas metálicas y transparentes no tienen equivalentes aquí, porque la muestra no es representativa.",
+	"paint_suspect": "El color del catálogo parece incorrecto, así que los equivalentes no serían fiables."
 }

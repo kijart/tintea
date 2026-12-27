@@ -4,6 +4,8 @@
 	import { catalogue } from '#lib/catalogue/catalogue.svelte.js';
 	import { searchPaints } from '#lib/catalogue/search.js';
 	import { parseHex, type Hex } from '#lib/colour/convert.js';
+	import { inventory } from '#lib/inventory/inventory.svelte.js';
+	import { paintDetail } from '#lib/labels.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import Swatch from './Swatch.svelte';
 
@@ -86,9 +88,8 @@
 									paint.hex,
 									paint.name,
 									[
-										paint.brand,
-										paint.set,
-										paint.code,
+										paintDetail(paint),
+										inventory.owned.has(paint.id) && m.paint_mine(),
 										paint.kind !== 'opaque' && m.swatch_not_representative()
 									]
 										.filter(Boolean)
