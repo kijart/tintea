@@ -4,11 +4,13 @@
 	import House from '@lucide/svelte/icons/house';
 	import Palette from '@lucide/svelte/icons/palette';
 	import Settings from '@lucide/svelte/icons/settings';
+	import SwatchBook from '@lucide/svelte/icons/swatch-book';
 	import { m } from '#lib/paraglide/messages.js';
 
 	const sections = [
 		{ route: '/', href: resolve('/'), label: m.nav_home(), Icon: House },
 		{ route: '/combine', href: resolve('combine/'), label: m.nav_combine(), Icon: Palette },
+		{ route: '/paints', href: resolve('paints/'), label: m.nav_paints(), Icon: SwatchBook },
 		{ route: '/settings', href: resolve('settings/'), label: m.nav_settings(), Icon: Settings }
 	];
 </script>

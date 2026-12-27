@@ -72,5 +72,21 @@
 	"only_mine": "Solo mis pinturas",
 	"only_mine_empty": "Las sugerencias usarán las pinturas propias cuando se haya añadido alguna.",
 	"paints_add": "Añadir pinturas",
-	"paints_none_owned": "Aún no hay pinturas añadidas"
+	"paints_none_owned": "Aún no hay pinturas añadidas",
+	"paints_intro": "Las pinturas disponibles, para limitar las sugerencias a ellas.",
+	"paints_mine": "Mías",
+	"paints_catalogue": "Catálogo",
+	"paints_empty_title": "Aún no hay pinturas añadidas",
+	"paints_empty_hint": "Explora el catálogo por marca y marca las que tengas. La lista se queda en este dispositivo.",
+	"paints_count": "Pinturas: {count}",
+	"paints_search": "Buscar pinturas",
+	"paints_search_limited": "Se muestran las primeras {count}. Añade otra palabra para afinar la búsqueda.",
+	"paints_unavailable_title": "No disponibles",
+	"paints_unavailable_hint": "Estas pinturas ya no están en el catálogo. Se conservan por si vuelven.",
+	"paints_unsaved": "Los cambios no se pueden guardar en este navegador. Se perderán al cerrar la app.",
+	"paint_details": "{name}: detalles",
+	"brand": "Marca",
+	"brand_choose": "Elige una marca",
+	"range_owned": "{owned} de {total}",
+	"catalogue_hint": "Elige una marca para ver sus gamas, o busca por nombre o código."
 }

@@ -72,5 +72,21 @@
 	"only_mine": "Only my paints",
 	"only_mine_empty": "Suggestions will use owned paints once some have been added.",
 	"paints_add": "Add paints",
-	"paints_none_owned": "No paints added yet"
+	"paints_none_owned": "No paints added yet",
+	"paints_intro": "Paints at hand, to limit suggestions to them.",
+	"paints_mine": "Mine",
+	"paints_catalogue": "Catalogue",
+	"paints_empty_title": "No paints added yet",
+	"paints_empty_hint": "Browse the catalogue by brand and tick the ones at hand. The list stays on this device.",
+	"paints_count": "Paints: {count}",
+	"paints_search": "Search paints",
+	"paints_search_limited": "Showing the first {count}. Add another word to narrow the search.",
+	"paints_unavailable_title": "Unavailable",
+	"paints_unavailable_hint": "These paints are no longer in the catalogue. They are kept in case they return.",
+	"paints_unsaved": "Changes cannot be saved in this browser. They will be lost when the app is closed.",
+	"paint_details": "{name}: details",
+	"brand": "Brand",
+	"brand_choose": "Choose a brand",
+	"range_owned": "{owned} of {total}",
+	"catalogue_hint": "Choose a brand to see its ranges, or search by name or code."
 }

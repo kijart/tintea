@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-const paths = ['./', './combine/', './combine/?c=2f6fde&h=tetrad', './settings/'];
+const paths = [
+	'./',
+	'./combine/',
+	'./combine/?c=2f6fde&h=tetrad',
+	'./paints/',
+	'./paints/?view=catalogue&brand=Vallejo',
+	'./settings/'
+];
 
 for (const width of [320, 375, 768, 1024, 1440]) {
 	test(`fits and is easy to touch at ${width} px`, async ({ page }) => {
@@ -8,12 +15,18 @@ for (const width of [320, 375, 768, 1024, 1440]) {
 		for (const path of paths) {
 			await page.goto(path);
 			await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-			if (path.includes('?')) {
+			if (path.includes('brand=')) {
+				await page.locator('summary').first().click();
+				await expect(page.getByRole('main').getByRole('checkbox').first()).toBeVisible();
+			}
+			if (path.includes('?c=')) {
 				await expect(page.getByRole('list', { name: 'Closest paints' }).first()).toBeVisible();
 			}
 			const problems = await page.evaluate(() => {
 				const small = [
-					...document.querySelectorAll('a, button, label:has(input), input[type=color]')
+					...document.querySelectorAll(
+						'a, button, select, summary, label:has(input), input[type=color], input[type=search]'
+					)
 				]
 					.filter((element) => element.getBoundingClientRect().height < 44)
 					.map((element) => element.outerHTML.slice(0, 120));

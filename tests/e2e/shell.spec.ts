@@ -5,7 +5,7 @@ test('navigates between sections and marks the current one', async ({ page }) =>
 	await page.goto('./');
 	const nav = page.getByRole('navigation');
 	await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
-	for (const name of ['Combine', 'Settings']) {
+	for (const name of ['Combine', 'My paints', 'Settings']) {
 		await nav.getByRole('link', { name }).click();
 		await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
 		await expect(nav.locator('[aria-current="page"]')).toHaveText(name);
@@ -42,7 +42,7 @@ test('lets keyboard users skip the navigation', async ({ page }) => {
 	await expect(page.getByRole('main')).toBeFocused();
 });
 
-for (const path of ['./', './combine/', './settings/']) {
+for (const path of ['./', './combine/', './paints/', './settings/']) {
 	test(`${path} has no accessibility violations`, async ({ page }) => {
 		await page.goto(path);
 		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
