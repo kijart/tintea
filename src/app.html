@@ -4,6 +4,23 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			// Browsers may block storage or refuse writes. Preferences then last for the session.
+			try {
+				localStorage.setItem('tintea:test', '');
+				localStorage.removeItem('tintea:test');
+			} catch {
+				const values = new Map();
+				Object.defineProperty(window, 'localStorage', {
+					configurable: true,
+					value: {
+						getItem: (key) => values.get(key) ?? null,
+						setItem: (key, value) => void values.set(key, String(value)),
+						removeItem: (key) => void values.delete(key)
+					}
+				});
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

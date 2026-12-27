@@ -116,6 +116,20 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Two-tone ring drawn above the content, so that it is visible on any colour. */
+@utility focus-overlay {
+	position: relative;
+	outline: none;
+	&:focus-visible::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border: 4px solid white;
+		outline: 2px solid black;
+		outline-offset: -2px;
+	}
+}
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;

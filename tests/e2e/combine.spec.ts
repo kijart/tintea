@@ -54,6 +54,26 @@ test('finds a paint by name with the keyboard', async ({ page }) => {
 	await expect(results(page)).toBeVisible();
 });
 
+test('selects the same paint again after another colour', async ({ page }) => {
+	await page.goto('./combine/');
+	const search = page.getByRole('combobox', { name: 'Paint or hex code' });
+	const choose = async () => {
+		await search.fill('mephiston red');
+		await page.getByRole('option').first().click();
+	};
+	await choose();
+	await expect(page).toHaveURL(/c=[0-9a-f]{6}/);
+	const chosen = page.url();
+
+	await page.getByLabel('Colour picker').fill('#00aa00');
+	await page.getByLabel('Colour picker').dispatchEvent('change');
+	await expect(page).toHaveURL(/c=00aa00/);
+	await expect(search).toHaveValue('');
+
+	await choose();
+	await expect(page).toHaveURL(chosen);
+});
+
 test('accepts a typed hex code', async ({ page }) => {
 	await page.goto('./combine/');
 	await page.getByRole('combobox', { name: 'Paint or hex code' }).fill('#2F6FDE');
@@ -109,4 +129,17 @@ test.describe('without the catalogue', () => {
 		await page.getByRole('button', { name: 'Try again' }).click();
 		await expect(paints(page).first()).toBeVisible();
 	});
+});
+
+test('shows keyboard focus on top of a result colour', async ({ page }) => {
+	await page.goto('./combine/?c=2f6fde');
+	const swatch = results(page).getByRole('button').first();
+	await expect(swatch).toBeVisible();
+	const box = (await swatch.boundingBox())!;
+	const leftEdge = { x: box.x + 1, y: box.y + box.height / 2, width: 4, height: 4 };
+	const before = await page.screenshot({ clip: leftEdge });
+	await page.getByRole('button', { name: /Brands/ }).focus();
+	await page.keyboard.press('Tab');
+	await expect(swatch).toBeFocused();
+	expect((await page.screenshot({ clip: leftEdge })).equals(before)).toBe(false);
 });

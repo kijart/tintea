@@ -35,6 +35,15 @@ describe('parseMarkdown', () => {
 		expect(parseMarkdown(markdown).rows[0]).toMatchObject({ name: 'UG1', code: 'UG1' });
 	});
 
+	it('turns HTML in names into plain text', () => {
+		const markdown =
+			'# X\n|Name|Set|Hex|\n|---|---|---|\n|Rubber &amp; Tires|A|`#101010`|\n|IJN gray<br>(Kure)|A|`#101010`|';
+		expect(parseMarkdown(markdown).rows.map(({ name }) => name)).toEqual([
+			'Rubber & Tires',
+			'IJN gray (Kure)'
+		]);
+	});
+
 	it('rejects rows without a colour', () => {
 		expect(() => parseMarkdown('# X\n|Name|Set|Hex|\n|---|---|---|\n|Broken|Base||')).toThrow(
 			'Broken'
@@ -63,7 +72,18 @@ it.each([
 	['Citadel Colour', 'Air', 'Angron Red Clear', 'transparent'],
 	['Citadel Colour', 'Base', 'Balthasar Gold', 'metallic'],
 	['Citadel Colour', 'Contrast', 'Volupus Pink', 'transparent'],
-	['Citadel Colour', 'Layer', 'Pink Horror', 'opaque']
+	['Citadel Colour', 'Layer', 'Pink Horror', 'opaque'],
+	['Creature', 'Monument Pro Acryl Transparent', 'Red', 'transparent'],
+	['Mr Hobby', 'Mr Clear Color GX', 'Deep Clear Red', 'transparent'],
+	['Arteza', 'Acrylic Pearl Paints', 'Pearl Cactus Green', 'metallic'],
+	['Folk Art', 'Multi-Surface Pearl Acrylics', 'Peridot', 'metallic'],
+	['Kaleido', 'Metal Colors', 'Titanium Alloy', 'metallic'],
+	['Golden', 'Fluid', 'Iridescent Bronze (Fine)', 'metallic'],
+	['Golden', 'Heavy Body', 'Interference Blue (Fine)', 'metallic'],
+	['Tamiya', 'Tamiya Spray', 'Pearl blue', 'metallic'],
+	['Tru Color', 'Automobile & RC Colors', 'Dark Titanium Pearlcoat', 'metallic'],
+	['Mig', 'Ionic Smart Colors', 'Pearl Grey', 'opaque'],
+	['Vallejo', 'Model Air', 'IJA Chrome Yellow', 'opaque']
 ] as const)('%s %s %s is %s', (brand, set, name, kind) =>
 	expect(classify({ brand, set, name })).toBe(kind)
 );

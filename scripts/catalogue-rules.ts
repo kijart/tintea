@@ -8,6 +8,8 @@ export interface SourceRow {
 	hex: Hex;
 }
 
+const plainText = (html: string) => html.replace(/<br>/gi, ' ').replace(/&amp;/g, '&');
+
 const cells = (line: string) =>
 	line
 		.trim()
@@ -31,7 +33,7 @@ export function parseMarkdown(markdown: string): { brand: string; rows: SourceRo
 			return value === 'null' ? '' : value;
 		};
 		const hex = parseHex(/#[0-9a-f]{6}/i.exec(cell('Hex'))?.[0] ?? '');
-		const name = cell('Name') || cell('Code');
+		const name = plainText(cell('Name')) || cell('Code');
 		if (!name || !hex) throw new Error(`${brand}: cannot read row "${row.join(' | ')}"`);
 		return { name, code: cell('Code'), set: cell('Set'), hex };
 	});
@@ -51,20 +53,28 @@ const RULES: Rule[] = [
 				name
 			) || /\bmedium$|^medium xpress$|super clear|^clear( base)?$|\b(flat|gloss) clear$/i.test(name)
 	],
-	['metallic', ({ set }) => /metallic|^metal color$|^liquid gold$|metal n alchemy/i.test(set)],
+	[
+		'metallic',
+		({ set }) => /metallic|pearl|^metal colors?$|^liquid gold$|metal n alchemy/i.test(set)
+	],
 	[
 		'transparent',
 		({ set }) =>
-			/wash|speedpaint|\bink|xpress color|^(contrast|shade|glaze|technical)$|instant colors|quick gen|warpaints tone/i.test(
+			/wash|speedpaint|\bink|xpress color|transparent|clear color|^(contrast|shade|glaze|technical)$|instant colors|quick gen|warpaints tone/i.test(
 				set
 			)
 	],
 	[
 		'metallic',
 		({ name }) =>
-			/\bmetallic\b|\b(pearl|gold|silver|copper|brass|bronze|steel|aluminium|aluminum|chrome|gunmetal|iron|metal)$/i.test(
+			/\b(metallic|iridescent|interference|pearlescent|pearlcoat|gun metal)\b|\b(pearl|gold|silver|copper|brass|bronze|steel|aluminium|aluminum|chrome|gunmetal|iron|metal)$/i.test(
 				name
 			)
+	],
+	// Elsewhere, "Pearl" often names a flat colour, such as Pearl Grey.
+	[
+		'metallic',
+		({ set, name }) => /^(tamiya spray|lacquer paint)$/i.test(set) && /^pearl\b/i.test(name)
 	],
 	[
 		'transparent',

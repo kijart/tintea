@@ -11,7 +11,7 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
+		"prepare": "paraglide-js compile --outdir ./src/lib/paraglide --silent && svelte-kit sync",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
@@ -19,7 +19,7 @@
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright install chromium && playwright test",
-		"verify": "npm run lint && npm run check && npm run test:unit -- --run && npm run test:e2e",
+		"verify": "npm run prepare && npm run lint && npm run check && npm run test:unit -- --run && npm run test:e2e",
 		"catalogue:import": "tsx scripts/import-catalogue.ts",
 		"icons": "pwa-assets-generator"
 	},

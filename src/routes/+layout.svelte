@@ -8,12 +8,14 @@
 	import ColourSheet from '#lib/components/ColourSheet.svelte';
 	import UpdatePrompt from '#lib/components/UpdatePrompt.svelte';
 	import { m } from '#lib/paraglide/messages.js';
-	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { language } from '#lib/preferences/language.svelte.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
-	document.documentElement.lang = getLocale();
+	$effect.pre(() => {
+		document.documentElement.lang = language.current;
+	});
 	onMount(() => void catalogue.load());
 </script>
 
@@ -25,23 +27,25 @@
 
 <ModeWatcher />
 
-<a
-	href="#main"
-	class="fixed top-2 left-2 z-30 flex min-h-11 -translate-y-20 items-center rounded-lg bg-primary px-4 text-primary-foreground focus:translate-y-0"
->
-	{m.skip_to_content()}
-</a>
-
-<div class="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]">
-	<AppNav />
-	<main
-		id="main"
-		tabindex="-1"
-		class="mx-auto w-full max-w-6xl px-4 pt-6 pb-28 outline-none sm:px-6 lg:px-10 lg:py-10"
+{#key language.current}
+	<a
+		href="#main"
+		class="fixed top-2 left-2 z-30 flex min-h-11 -translate-y-20 items-center rounded-lg bg-primary px-4 text-primary-foreground focus:translate-y-0"
 	>
-		{@render children()}
-	</main>
-</div>
+		{m.skip_to_content()}
+	</a>
 
-<ColourSheet />
-<UpdatePrompt />
+	<div class="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]">
+		<AppNav />
+		<main
+			id="main"
+			tabindex="-1"
+			class="mx-auto w-full max-w-6xl px-4 pt-6 pb-28 outline-none sm:px-6 lg:px-10 lg:py-10"
+		>
+			{@render children()}
+		</main>
+	</div>
+
+	<ColourSheet />
+	<UpdatePrompt />
+{/key}

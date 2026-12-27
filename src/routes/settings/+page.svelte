@@ -2,7 +2,8 @@
 	import { setMode, userPrefersMode } from 'mode-watcher';
 	import ChoiceGroup from '#lib/components/ChoiceGroup.svelte';
 	import { m } from '#lib/paraglide/messages.js';
-	import { getLocale, setLocale, type Locale } from '#lib/paraglide/runtime.js';
+	import type { Locale } from '#lib/paraglide/runtime.js';
+	import { language } from '#lib/preferences/language.svelte.js';
 
 	const repository = 'https://github.com/kijart/tintea';
 	const link = 'inline-flex min-h-11 items-center underline underline-offset-4';
@@ -16,12 +17,12 @@
 	<ChoiceGroup
 		legend={m.settings_language()}
 		name="language"
-		value={getLocale()}
+		value={language.current}
 		options={[
 			{ value: 'en', label: 'English', lang: 'en' },
 			{ value: 'es', label: 'Español', lang: 'es' }
 		]}
-		onchange={(locale: Locale) => void setLocale(locale)}
+		onchange={(locale: Locale) => language.set(locale)}
 	/>
 	<ChoiceGroup
 		legend={m.settings_theme()}

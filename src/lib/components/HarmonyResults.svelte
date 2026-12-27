@@ -20,7 +20,7 @@
 					type="button"
 					aria-label={m.colour_details({ hex })}
 					onclick={() => colourSheet.open(hex)}
-					class="block w-full cursor-pointer rounded-t-xl outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset"
+					class="focus-overlay block w-full cursor-pointer"
 				>
 					<Swatch {hex} class="h-24 rounded-none" />
 				</button>

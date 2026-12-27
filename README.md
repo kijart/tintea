@@ -21,7 +21,7 @@ There are no accounts, cookies, analytics or third-party requests. Preferences s
 
 - Colours on screen are approximate. Paint finish, lighting and screen calibration all change the result, so testing on a spare surface is recommended.
 - Catalogue colours come from a community project and may contain errors. Entries that look wrong are never suggested, but can still be found by searching.
-- Metallic and transparent paints are never suggested, because a flat swatch does not represent them.
+- Metallic and transparent paints are left out of suggestions, because a flat swatch does not represent them. They are recognised by their name and range, so a few may be missed.
 
 ## Development
 

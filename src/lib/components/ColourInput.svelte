@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Combobox } from 'bits-ui';
+	import { tick } from 'svelte';
 	import { catalogue } from '#lib/catalogue/catalogue.svelte.js';
 	import { searchPaints } from '#lib/catalogue/search.js';
 	import { parseHex, type Hex } from '#lib/colour/convert.js';
@@ -11,6 +12,7 @@
 	const id = $props.id();
 	let query = $state('');
 	let open = $state(false);
+	let selected = $state('');
 	const typedHex = $derived(parseHex(query));
 	const found = $derived(searchPaints(query, catalogue.paints));
 
@@ -20,9 +22,14 @@
 		open = text.trim() !== '';
 	}
 
-	function select(selected: string) {
-		const hex = parseHex(selected) ?? found.find((paint) => paint.id === selected)?.hex;
-		if (hex) onchange(hex);
+	/** Clears the field after each choice: it could otherwise name a paint no longer shown. */
+	async function select(choice: string) {
+		const hex = parseHex(choice) ?? found.find((paint) => paint.id === choice)?.hex;
+		if (!hex) return;
+		onchange(hex);
+		await tick();
+		selected = '';
+		query = '';
 	}
 </script>
 
@@ -37,9 +44,16 @@
 <div class="flex items-end gap-3">
 	<div class="min-w-0 grow">
 		<label for="{id}-search" class="mb-2 block font-medium">{m.colour_input_label()}</label>
-		<Combobox.Root type="single" allowDeselect={false} bind:open onValueChange={select}>
+		<Combobox.Root
+			type="single"
+			allowDeselect={false}
+			bind:open
+			bind:value={selected}
+			onValueChange={(choice) => void select(choice)}
+		>
 			<Combobox.Input
 				id="{id}-search"
+				clearOnDeselect
 				oninput={(event) => search(event.currentTarget.value)}
 				placeholder={m.colour_input_placeholder()}
 				autocomplete="off"
@@ -94,7 +108,7 @@
 		type="color"
 		aria-label={m.colour_picker_label()}
 		value={value ?? '#808080'}
-		onchange={(event) => select(event.currentTarget.value)}
+		onchange={(event) => void select(event.currentTarget.value)}
 		class="size-11 shrink-0 cursor-pointer rounded-lg border bg-background p-1"
 	/>
 </div>
