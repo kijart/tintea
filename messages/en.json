@@ -57,5 +57,15 @@
 	"brands_some": "Brands: {count}",
 	"brands_clear": "Use all brands",
 	"catalogue_error": "The paint catalogue could not be loaded.",
-	"retry": "Try again"
+	"retry": "Try again",
+	"palette_daily": "Palette of the day",
+	"palette_random": "Random palette",
+	"palette_another": "Another",
+	"palette_explore": "Explore",
+	"colour_details": "{hex}: details",
+	"sheet_combine": "Combine this colour",
+	"close": "Close",
+	"copy": "Copy",
+	"copy_done": "Copied",
+	"copy_failed": "Could not copy"
 }

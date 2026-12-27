@@ -5,6 +5,7 @@
 	import { onMount } from 'svelte';
 	import { catalogue } from '#lib/catalogue/catalogue.svelte.js';
 	import AppNav from '#lib/components/AppNav.svelte';
+	import ColourSheet from '#lib/components/ColourSheet.svelte';
 	import UpdatePrompt from '#lib/components/UpdatePrompt.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/paraglide/runtime.js';
@@ -42,4 +43,5 @@
 	</main>
 </div>
 
+<ColourSheet />
 <UpdatePrompt />

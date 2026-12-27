@@ -4,11 +4,9 @@ import { expect, type Page } from '@playwright/test';
 /** Checks the current page against WCAG 2.2 AA, in both themes. */
 export async function expectAccessible(page: Page) {
 	for (const colorScheme of ['light', 'dark'] as const) {
-		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-		// Contrast is only meaningful once fades have finished.
-		await page.evaluate(() =>
-			Promise.allSettled(document.getAnimations().map(({ finished }) => finished))
-		);
+		await page.emulateMedia({ colorScheme });
+		// The theme follows the emulated scheme asynchronously.
+		await expect(page.locator('html')).toHaveCSS('color-scheme', colorScheme);
 		const { violations } = await new AxeBuilder({ page })
 			.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
 			.analyze();

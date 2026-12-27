@@ -57,5 +57,15 @@
 	"brands_some": "Marcas: {count}",
 	"brands_clear": "Usar todas las marcas",
 	"catalogue_error": "No se ha podido cargar el catálogo de pinturas.",
-	"retry": "Reintentar"
+	"retry": "Reintentar",
+	"palette_daily": "Paleta del día",
+	"palette_random": "Paleta aleatoria",
+	"palette_another": "Otra",
+	"palette_explore": "Explorar",
+	"colour_details": "{hex}: detalles",
+	"sheet_combine": "Combinar este color",
+	"close": "Cerrar",
+	"copy": "Copiar",
+	"copy_done": "Copiado",
+	"copy_failed": "No se ha podido copiar"
 }
