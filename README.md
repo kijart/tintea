@@ -8,6 +8,8 @@ Status: early development.
 
 - **Combine:** starts from a paint, a hex code or a colour picker, and suggests complementary, split complementary, analogous, triad, tetrad and monochromatic combinations.
 - **Real paints:** lists the closest paints for every colour, from more than 11,000 paints of 34 brands, with an optional brand filter.
+- **My paints:** a list of the paints at hand, added from the catalogue. Suggestions can be limited to them.
+- **Equivalents:** the closest paints in other brands for any opaque paint.
 - **Palette of the day:** a new combination every day, and random ones on demand.
 - **Installable:** once loaded, everything works without a connection.
 
@@ -15,7 +17,9 @@ Combinations use a painter's colour wheel, where red opposes green and blue oppo
 
 ## Privacy
 
-There are no accounts, cookies, analytics or third-party requests. Preferences stay in the browser.
+There are no accounts, cookies, analytics or third-party requests. Preferences and owned paints stay in the browser.
+
+Clearing the browser data also deletes the list of owned paints. Settings can export it to a file, which works as a backup and moves the list to another device.
 
 ## Limitations
 

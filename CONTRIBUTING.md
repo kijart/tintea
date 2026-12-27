@@ -19,6 +19,7 @@ npm run dev
 | -------------------- | -------------------------------------------------------------------------- |
 | `src/lib/colour/`    | Colour conversion, painter's wheel, harmonies and palettes, without any UI |
 | `src/lib/catalogue/` | Paint loading, matching and search                                         |
+| `src/lib/inventory/` | Owned paints: storage and backup files                                     |
 | `src/lib/components` | Interface components. Those in `ui/` are copied from shadcn-svelte         |
 | `scripts/`           | Catalogue import and its rules                                             |
 | `messages/`          | One file of texts per language                                             |
