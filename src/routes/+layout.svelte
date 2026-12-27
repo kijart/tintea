@@ -7,6 +7,7 @@
 	import AppNav from '#lib/components/AppNav.svelte';
 	import ColourSheet from '#lib/components/ColourSheet.svelte';
 	import UpdatePrompt from '#lib/components/UpdatePrompt.svelte';
+	import { inventory } from '#lib/inventory/inventory.svelte.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import { language } from '#lib/preferences/language.svelte.js';
 	import type { LayoutProps } from './$types';
@@ -16,8 +17,17 @@
 	$effect.pre(() => {
 		document.documentElement.lang = language.current;
 	});
-	onMount(() => void catalogue.load());
+	onMount(() => {
+		void catalogue.load();
+		void inventory.load();
+	});
+
+	function refreshInventory() {
+		if (document.visibilityState === 'visible') void inventory.load();
+	}
 </script>
+
+<svelte:document onvisibilitychange={refreshInventory} />
 
 <svelte:head>
 	<link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
