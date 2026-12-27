@@ -1,0 +1,68 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { expandCatalogue } from './expand';
+import { paints } from './fixture';
+import { closestPaints } from './match';
+import type { CatalogueFile } from './types';
+
+const names = (matches: ReturnType<typeof closestPaints>) =>
+	matches.map(({ paint }) => `${paint.brand} ${paint.name}`);
+
+it('expands the file into identified paints', () => {
+	expect(paints).toHaveLength(9);
+	expect(paints[0]).toMatchObject({
+		id: 'vallejo/model-color/70-957/flat-red',
+		brand: 'Vallejo',
+		set: 'Model Color',
+		hex: '#c02020',
+		kind: 'opaque',
+		suspect: false
+	});
+});
+
+describe('closestPaints', () => {
+	it('ranks by distance and labels it', () => {
+		const matches = closestPaints('#e02020', paints);
+		expect(matches).toHaveLength(3);
+		expect(matches[0]).toMatchObject({ distance: 0, closeness: 'veryClose' });
+		expect(matches[0].paint.set).toBe('Model Air');
+		const distances = matches.map(({ distance }) => distance);
+		expect(distances).toEqual([...distances].sort((a, b) => a - b));
+	});
+
+	it('never suggests transparent, metallic or suspect paints', () => {
+		const matches = closestPaints('#e02020', paints, { limit: 20 });
+		expect(names(matches)).not.toContain('Vallejo Transparent Red');
+		expect(names(matches)).not.toContain('Vallejo Copper');
+		expect(names(matches)).not.toContain('Vallejo Dark Green');
+	});
+
+	it('lists the same brand and name once', () => {
+		const matches = names(closestPaints('#e02020', paints, { limit: 20 }));
+		expect(new Set(matches).size).toBe(matches.length);
+		expect(matches).toContain('Vallejo Red');
+		expect(matches).toContain('Citadel Colour Red');
+	});
+
+	it('returns nothing when no paint is reasonably close', () =>
+		expect(closestPaints('#2f6fde', paints)).toEqual([]));
+
+	it('filters by brand and treats an empty selection as all', () => {
+		const citadel = closestPaints('#e02020', paints, { brands: new Set(['Citadel Colour']) });
+		expect(names(citadel)).toEqual(['Citadel Colour Red', 'Citadel Colour Mephiston Red']);
+		expect(closestPaints('#e02020', paints, { brands: new Set() })).toEqual(
+			closestPaints('#e02020', paints)
+		);
+	});
+
+	it('matches five colours against the real catalogue in under 150 ms', () => {
+		const url = new URL('../../../static/catalogue.json', import.meta.url);
+		const real = expandCatalogue(JSON.parse(readFileSync(url, 'utf8')) as CatalogueFile);
+		closestPaints('#808080', real);
+		const start = performance.now();
+		for (const hex of ['#e02020', '#009800', '#2f6fde', '#f2d000', '#7a3e8e'] as const) {
+			expect(closestPaints(hex, real).length).toBeGreaterThan(0);
+		}
+		expect(performance.now() - start).toBeLessThan(150);
+	});
+});

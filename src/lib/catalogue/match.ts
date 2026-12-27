@@ -1,0 +1,47 @@
+import { converter, differenceCiede2000 } from 'culori';
+import type { Hex } from '../colour/convert';
+import type { IndexedPaint } from './expand';
+
+export type Closeness = 'veryClose' | 'close' | 'approximate';
+
+export interface Match {
+	paint: IndexedPaint;
+	distance: number;
+	closeness: Closeness;
+}
+
+/** Largest CIEDE2000 distance for each label. Anything further is not worth suggesting. */
+const LIMITS: [Closeness, number][] = [
+	['veryClose', 2],
+	['close', 5],
+	['approximate', 10]
+];
+
+const lab65 = converter('lab65');
+const difference = differenceCiede2000();
+
+/** Closest opaque paints, best first. No `brands`, or an empty set, means every brand. */
+export function closestPaints(
+	hex: Hex,
+	paints: readonly IndexedPaint[],
+	{ limit = 3, brands }: { limit?: number; brands?: ReadonlySet<string> } = {}
+): Match[] {
+	const target = lab65(hex)!;
+	const best = new Map<string, Match>();
+
+	for (const paint of paints) {
+		if (paint.kind !== 'opaque' || paint.suspect) continue;
+		if (brands?.size && !brands.has(paint.brand)) continue;
+
+		const distance = difference(target, paint.lab);
+		const closeness = LIMITS.find(([, max]) => distance <= max)?.[0];
+		if (!closeness) continue;
+
+		// The same paint is often sold in several ranges.
+		const key = `${paint.brand}/${paint.name}`;
+		if (distance < (best.get(key)?.distance ?? Infinity)) {
+			best.set(key, { paint, distance, closeness });
+		}
+	}
+	return [...best.values()].sort((a, b) => a.distance - b.distance).slice(0, limit);
+}
