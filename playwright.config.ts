@@ -9,7 +9,7 @@ export default defineConfig({
 		contextOptions: { reducedMotion: 'reduce' }
 	},
 	webServer: {
-		command: 'npm run build && npm run preview',
+		command: 'npm run build && npm run preview -- --strictPort',
 		url: 'http://localhost:4173/tintea/'
 	},
 	projects: [

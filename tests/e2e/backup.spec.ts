@@ -67,7 +67,7 @@ test('asks before replacing, and cancelling changes nothing', async ({ page }) =
 	await choose(page, backup(FLAT_RED));
 	await section(page).getByRole('button', { name: 'Replace my paints' }).click();
 	await section(page).getByRole('button', { name: 'Replace', exact: true }).click();
-	await expect(section(page).getByText('Paints: 1')).toBeVisible();
+	await expect(section(page).getByRole('group')).toBeHidden();
 	await expectOwned(page, [/^Flat Red/]);
 });
 

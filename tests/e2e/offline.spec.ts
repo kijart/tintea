@@ -39,6 +39,8 @@ test('keeps paints added offline', async ({ page, context }) => {
 	await page.goto('./paints/?view=catalogue');
 	await page.getByRole('searchbox', { name: 'Search paints' }).fill('70.957');
 	await page.getByRole('checkbox', { name: /^Flat Red/ }).check();
-	await page.goto('./paints/');
+	await page.getByRole('link', { name: 'Mine' }).click();
+	await expect(page.getByText('Paints: 1')).toBeVisible();
+	await page.reload();
 	await expect(page.getByRole('checkbox', { name: /^Flat Red/ })).toBeChecked();
 });
