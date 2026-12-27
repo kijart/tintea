@@ -20,18 +20,29 @@ const LIMITS: [Closeness, number][] = [
 const lab65 = converter('lab65');
 const difference = differenceCiede2000();
 
-/** Closest opaque paints, best first. No `brands`, or an empty set, means every brand. */
+interface MatchOptions {
+	limit?: number;
+	/** Missing or empty means every brand. */
+	brands?: ReadonlySet<string>;
+	excludeBrand?: string;
+	/** Only these paints are considered. Empty means none, unlike `brands`. */
+	ids?: ReadonlySet<string>;
+}
+
+/** Closest opaque paints, best first. */
 export function closestPaints(
 	hex: Hex,
 	paints: readonly IndexedPaint[],
-	{ limit = 3, brands }: { limit?: number; brands?: ReadonlySet<string> } = {}
+	{ limit = 3, brands, excludeBrand, ids }: MatchOptions = {}
 ): Match[] {
 	const target = lab65(hex)!;
 	const best = new Map<string, Match>();
 
 	for (const paint of paints) {
 		if (paint.kind !== 'opaque' || paint.suspect) continue;
+		if (paint.brand === excludeBrand) continue;
 		if (brands?.size && !brands.has(paint.brand)) continue;
+		if (ids && !ids.has(paint.id)) continue;
 
 		const distance = difference(target, paint.lab);
 		const closeness = LIMITS.find(([, max]) => distance <= max)?.[0];

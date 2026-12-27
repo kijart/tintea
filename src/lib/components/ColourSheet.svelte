@@ -11,6 +11,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import CatalogueError from './CatalogueError.svelte';
 	import CopyButton from './CopyButton.svelte';
+	import OnlyMineSwitch from './OnlyMineSwitch.svelte';
 	import PaintMatches from './PaintMatches.svelte';
 	import Swatch from './Swatch.svelte';
 
@@ -26,6 +27,7 @@
 		<section aria-labelledby="sheet-paints" class="space-y-3">
 			<h3 id="sheet-paints" class="font-medium">{m.paints_closest()}</h3>
 			<PaintMatches {hex} />
+			<OnlyMineSwitch />
 			<CatalogueError />
 		</section>
 		<div class="flex flex-wrap gap-2">

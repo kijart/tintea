@@ -10,8 +10,10 @@
 	import ChoiceGroup from '#lib/components/ChoiceGroup.svelte';
 	import ColourInput from '#lib/components/ColourInput.svelte';
 	import HarmonyResults from '#lib/components/HarmonyResults.svelte';
+	import OnlyMineSwitch from '#lib/components/OnlyMineSwitch.svelte';
 	import { harmonyLabels } from '#lib/labels.js';
 	import { m } from '#lib/paraglide/messages.js';
+	import { onlyMine } from '#lib/preferences/only-mine.svelte.js';
 
 	const base = $derived(parseHex(page.url.searchParams.get('c') ?? ''));
 	const harmony = $derived(
@@ -49,7 +51,10 @@
 				<p class="mt-3 text-sm text-muted-foreground">{harmonyLabels[harmony].hint()}</p>
 			</div>
 		{/if}
-		<BrandFilter />
+		<div class="space-y-3">
+			<OnlyMineSwitch />
+			{#if !onlyMine.on}<BrandFilter />{/if}
+		</div>
 		<CatalogueError />
 	</div>
 

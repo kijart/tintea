@@ -67,5 +67,10 @@
 	"close": "Cerrar",
 	"copy": "Copiar",
 	"copy_done": "Copiado",
-	"copy_failed": "No se ha podido copiar"
+	"copy_failed": "No se ha podido copiar",
+	"nav_paints": "Mis pinturas",
+	"only_mine": "Solo mis pinturas",
+	"only_mine_empty": "Las sugerencias usarán las pinturas propias cuando se haya añadido alguna.",
+	"paints_add": "Añadir pinturas",
+	"paints_none_owned": "Aún no hay pinturas añadidas"
 }

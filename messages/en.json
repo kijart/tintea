@@ -67,5 +67,10 @@
 	"close": "Close",
 	"copy": "Copy",
 	"copy_done": "Copied",
-	"copy_failed": "Could not copy"
+	"copy_failed": "Could not copy",
+	"nav_paints": "My paints",
+	"only_mine": "Only my paints",
+	"only_mine_empty": "Suggestions will use owned paints once some have been added.",
+	"paints_add": "Add paints",
+	"paints_none_owned": "No paints added yet"
 }

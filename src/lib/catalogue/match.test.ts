@@ -55,6 +55,23 @@ describe('closestPaints', () => {
 		);
 	});
 
+	it('limits results to the given paints, and to none when there are none', () => {
+		const ids = new Set(
+			paints.filter(({ set, name }) => set !== 'Model Air' && name === 'Red').map(({ id }) => id)
+		);
+		const all = names(closestPaints('#e02020', paints, { ids, limit: 20 }));
+		expect(all.sort()).toEqual(['Citadel Colour Red', 'Vallejo Red']);
+		expect(names(closestPaints('#e02020', paints, { ids, excludeBrand: 'Vallejo' }))).toEqual([
+			'Citadel Colour Red'
+		]);
+		expect(closestPaints('#e02020', paints, { ids: new Set() })).toEqual([]);
+	});
+
+	it('leaves out a brand', () => {
+		const matches = closestPaints('#e02020', paints, { excludeBrand: 'Vallejo', limit: 20 });
+		expect(new Set(matches.map(({ paint }) => paint.brand))).toEqual(new Set(['Citadel Colour']));
+	});
+
 	it('matches five colours against the real catalogue in under 150 ms', () => {
 		const url = new URL('../../../static/catalogue.json', import.meta.url);
 		const real = expandCatalogue(JSON.parse(readFileSync(url, 'utf8')) as CatalogueFile);
