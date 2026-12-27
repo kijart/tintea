@@ -133,12 +133,14 @@ test.describe('without the catalogue', () => {
 
 test('shows keyboard focus on top of a result colour', async ({ page }) => {
 	await page.goto('./combine/?c=2f6fde');
-	const swatch = results(page).getByRole('button').first();
+	const swatch = results(page)
+		.getByRole('button', { name: /details$/ })
+		.first();
 	await expect(swatch).toBeVisible();
 	const box = (await swatch.boundingBox())!;
 	const leftEdge = { x: box.x + 1, y: box.y + box.height / 2, width: 4, height: 4 };
 	const before = await page.screenshot({ clip: leftEdge });
-	await page.getByRole('button', { name: /Brands/ }).focus();
+	await page.getByRole('button', { name: 'View in greys' }).focus();
 	await page.keyboard.press('Tab');
 	await expect(swatch).toBeFocused();
 	expect((await page.screenshot({ clip: leftEdge })).equals(before)).toBe(false);

@@ -2,6 +2,7 @@
 	import type { Closeness } from '#lib/catalogue/match.js';
 	import { colourSheet } from '#lib/colour-sheet.svelte.js';
 	import type { Hex } from '#lib/colour/convert.js';
+	import { greyscale } from '#lib/greyscale.svelte.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import PaintMatches from './PaintMatches.svelte';
 	import Swatch from './Swatch.svelte';
@@ -24,7 +25,7 @@
 				onclick={() => colourSheet.open(hex)}
 				class="focus-overlay block w-28 shrink-0 cursor-pointer sm:w-48"
 			>
-				<Swatch {hex} class="h-full rounded-none ring-0" />
+				<Swatch hex={greyscale.shown(hex)} class="h-full rounded-none ring-0" />
 			</button>
 			<div class="grid min-w-0 grow content-center gap-x-4 gap-y-1 px-4 py-3 sm:grid-cols-2">
 				<div class="self-center">

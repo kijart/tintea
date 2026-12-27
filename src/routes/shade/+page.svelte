@@ -8,6 +8,7 @@
 	import CatalogueError from '#lib/components/CatalogueError.svelte';
 	import ColourInput from '#lib/components/ColourInput.svelte';
 	import ColourSteps from '#lib/components/ColourSteps.svelte';
+	import GreyscaleSwitch from '#lib/components/GreyscaleSwitch.svelte';
 	import OnlyMineSwitch from '#lib/components/OnlyMineSwitch.svelte';
 	import { rampLabels } from '#lib/labels.js';
 	import { m } from '#lib/paraglide/messages.js';
@@ -42,6 +43,7 @@
 	{#if base}
 		<section aria-labelledby="result" class="space-y-4">
 			<h2 id="result" class="sr-only">{m.result_title()}</h2>
+			<GreyscaleSwitch />
 			<ColourSteps steps={ramp.map(({ role, hex }) => ({ hex, label: rampLabels[role]() }))} />
 			{#if lacks('highlight', 'brightHighlight')}
 				<p class="text-sm text-muted-foreground">{m.shade_too_light()}</p>

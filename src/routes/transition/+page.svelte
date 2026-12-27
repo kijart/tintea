@@ -9,6 +9,7 @@
 	import CatalogueError from '#lib/components/CatalogueError.svelte';
 	import ColourInput from '#lib/components/ColourInput.svelte';
 	import MuddyNotice from '#lib/components/MuddyNotice.svelte';
+	import GreyscaleSwitch from '#lib/components/GreyscaleSwitch.svelte';
 	import OnlyMineSwitch from '#lib/components/OnlyMineSwitch.svelte';
 	import TransitionSteps from '#lib/components/TransitionSteps.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -90,6 +91,7 @@
 	{#if a && b}
 		<section aria-labelledby="result" class="space-y-4">
 			<h2 id="result" bind:this={title} tabindex="-1" class="sr-only">{m.result_title()}</h2>
+			<GreyscaleSwitch />
 			{#if via}
 				<div class="flex flex-wrap items-center justify-between gap-3">
 					<p>{m.transition_via({ hex: via })}</p>
