@@ -31,3 +31,14 @@ test('makes no third-party requests', async ({ page }) => {
 	}
 	expect([...origins]).toEqual(['http://localhost:4173']);
 });
+
+test('keeps paints added offline', async ({ page, context }) => {
+	await page.goto('./');
+	await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+	await context.setOffline(true);
+	await page.goto('./paints/?view=catalogue');
+	await page.getByRole('searchbox', { name: 'Search paints' }).fill('70.957');
+	await page.getByRole('checkbox', { name: /^Flat Red/ }).check();
+	await page.goto('./paints/');
+	await expect(page.getByRole('checkbox', { name: /^Flat Red/ })).toBeChecked();
+});
