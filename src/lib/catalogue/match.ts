@@ -20,31 +20,37 @@ const LIMITS: [Closeness, number][] = [
 const lab65 = converter('lab65');
 const difference = differenceCiede2000();
 
-interface MatchOptions {
-	limit?: number;
+export interface PaintFilter {
 	/** Missing or empty means every brand. */
 	brands?: ReadonlySet<string>;
-	excludeBrand?: string;
 	/** Only these paints are considered. Empty means none, unlike `brands`. */
 	ids?: ReadonlySet<string>;
+}
+
+interface MatchOptions extends PaintFilter {
+	limit?: number;
+	excludeBrand?: string;
 	/** Chosen over an identical paint from another range. */
 	prefer?: ReadonlySet<string>;
+}
+
+export function isSuggestible(paint: IndexedPaint, { brands, ids }: PaintFilter): boolean {
+	if (paint.kind !== 'opaque' || paint.suspect) return false;
+	if (brands?.size && !brands.has(paint.brand)) return false;
+	return !ids || ids.has(paint.id);
 }
 
 /** Closest opaque paints, best first. */
 export function closestPaints(
 	hex: Hex,
 	paints: readonly IndexedPaint[],
-	{ limit = 3, brands, excludeBrand, ids, prefer }: MatchOptions = {}
+	{ limit = 3, excludeBrand, prefer, ...filter }: MatchOptions = {}
 ): Match[] {
 	const target = lab65(hex)!;
 	const best = new Map<string, Match>();
 
 	for (const paint of paints) {
-		if (paint.kind !== 'opaque' || paint.suspect) continue;
-		if (paint.brand === excludeBrand) continue;
-		if (brands?.size && !brands.has(paint.brand)) continue;
-		if (ids && !ids.has(paint.id)) continue;
+		if (paint.brand === excludeBrand || !isSuggestible(paint, filter)) continue;
 
 		const distance = difference(target, paint.lab);
 		const closeness = LIMITS.find(([, max]) => distance <= max)?.[0];
