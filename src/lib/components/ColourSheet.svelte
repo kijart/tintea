@@ -9,6 +9,7 @@
 	import * as Drawer from '#lib/components/ui/drawer/index.js';
 	import * as Sheet from '#lib/components/ui/sheet/index.js';
 	import { m } from '#lib/paraglide/messages.js';
+	import CatalogueError from './CatalogueError.svelte';
 	import CopyButton from './CopyButton.svelte';
 	import PaintMatches from './PaintMatches.svelte';
 	import Swatch from './Swatch.svelte';
@@ -25,6 +26,7 @@
 		<section aria-labelledby="sheet-paints" class="space-y-3">
 			<h3 id="sheet-paints" class="font-medium">{m.paints_closest()}</h3>
 			<PaintMatches {hex} />
+			<CatalogueError />
 		</section>
 		<div class="flex flex-wrap gap-2">
 			<Button href={resolve(combinePath(hex))}>{m.sheet_combine()}</Button>

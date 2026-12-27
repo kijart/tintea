@@ -34,7 +34,19 @@ npm run dev
 
 `static/catalogue.json` is generated and must not be edited by hand.
 
-1. Add an entry to `scripts/overrides.json`, keyed by the paint identifier (`brand/range/code/name`).
+1. Add an entry to `scripts/overrides.json`, keyed by the paint identifier (`brand/range/code/name`). A paint without a code has an empty segment:
+
+   ```json
+   "citadel-colour/base//leadbelcher": { "kind": "metallic" }
+   ```
+
+   | Field      | Effect                                                            |
+   | ---------- | ----------------------------------------------------------------- |
+   | `kind`     | Sets the kind: `opaque`, `transparent` or `metallic`              |
+   | `hex`      | Replaces the colour, for example `"#1f3a2b"`                      |
+   | `exclude`  | `true` leaves the entry out, for varnishes, thinners and the like |
+   | `reviewed` | `true` accepts a colour that the import reports as suspicious     |
+
 2. Run `npm run catalogue:import`.
 3. Commit both files, and mention the source of the correction in the pull request.
 

@@ -79,3 +79,32 @@ test('has no accessibility violations, with the sheet open or closed', async ({ 
 	await expect(sheet(page).getByRole('list', { name: 'Closest paints' })).toBeVisible();
 	await expectAccessible(page);
 });
+
+test('the palette of the day changes when the app is shown on another day', async ({ page }) => {
+	const showAgain = () =>
+		page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+	const first = await swatches(page).allTextContents();
+	await page.clock.setFixedTime(new Date(2026, 11, 28, 8));
+	await showAgain();
+	await expect(swatches(page).first()).not.toHaveText(first[0]);
+
+	await page.getByRole('button', { name: 'Another' }).click();
+	const random = page.getByRole('region', { name: 'Random palette' }).getByRole('listitem');
+	const chosen = await random.allTextContents();
+	await page.clock.setFixedTime(new Date(2026, 11, 29, 8));
+	await showAgain();
+	await expect(random).toHaveText(chosen);
+});
+
+test.describe('without the catalogue', () => {
+	test.use({ serviceWorkers: 'block' });
+
+	test('the colour sheet offers a retry', async ({ page }) => {
+		await page.route('**/catalogue.json', (route) => route.abort());
+		await page.reload();
+		await swatches(page).first().click();
+		await page.unroute('**/catalogue.json');
+		await sheet(page).getByRole('button', { name: 'Try again' }).click();
+		await expect(sheet(page).getByRole('list', { name: 'Closest paints' })).toBeVisible();
+	});
+});

@@ -143,3 +143,28 @@ test('shows keyboard focus on top of a result colour', async ({ page }) => {
 	await expect(swatch).toBeFocused();
 	expect((await page.screenshot({ clip: leftEdge })).equals(before)).toBe(false);
 });
+
+test.describe('search without the catalogue', () => {
+	test.use({ serviceWorkers: 'block' });
+
+	test('says that paints are unavailable', async ({ page }) => {
+		await page.route('**/catalogue.json', (route) => route.abort());
+		await page.goto('./combine/');
+		await page.getByRole('combobox', { name: 'Paint or hex code' }).fill('red');
+		await expect(page.getByRole('listbox')).toHaveText('Paints unavailable');
+	});
+
+	test('says that paints are loading', async ({ page }) => {
+		let respond = () => {};
+		const waiting = new Promise<void>((resolve) => (respond = resolve));
+		await page.route('**/catalogue.json', async (route) => {
+			await waiting;
+			await route.continue();
+		});
+		await page.goto('./combine/');
+		await page.getByRole('combobox', { name: 'Paint or hex code' }).fill('mephiston');
+		await expect(page.getByRole('listbox')).toHaveText('Loading paints…');
+		respond();
+		await expect(page.getByRole('option').first()).toContainText('Mephiston');
+	});
+});

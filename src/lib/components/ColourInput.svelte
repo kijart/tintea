@@ -97,7 +97,15 @@
 							</Combobox.Item>
 						{/each}
 						{#if !typedHex && found.length === 0}
-							<p class="p-3 text-muted-foreground">{m.colour_input_no_results()}</p>
+							<p class="p-3 text-muted-foreground">
+								{#if catalogue.status === 'ready'}
+									{m.colour_input_no_results()}
+								{:else if catalogue.status === 'error'}
+									{m.paints_unavailable()}
+								{:else}
+									{m.paints_loading()}
+								{/if}
+							</p>
 						{/if}
 					</Combobox.Content>
 				</Combobox.Portal>

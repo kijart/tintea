@@ -1,13 +1,20 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import PaletteIcon from '@lucide/svelte/icons/palette';
-	import { dailyPalette, randomPalette } from '#lib/colour/palette.js';
+	import { dailyPalette, randomPalette, type Palette } from '#lib/colour/palette.js';
 	import PaletteCard from '#lib/components/PaletteCard.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 
-	const daily = dailyPalette(new Date());
-	let palette = $state.raw(daily);
+	let daily = $state.raw(dailyPalette(new Date()));
+	let random = $state.raw<Palette | null>(null);
+
+	/** An installed app can stay open for days. */
+	function refreshDaily() {
+		if (document.visibilityState === 'visible') daily = dailyPalette(new Date());
+	}
 </script>
+
+<svelte:document onvisibilitychange={refreshDaily} />
 
 <svelte:head><title>Tintea</title></svelte:head>
 
@@ -16,9 +23,9 @@
 
 <div class="mt-6 space-y-6">
 	<PaletteCard
-		title={palette === daily ? m.palette_daily() : m.palette_random()}
-		{palette}
-		onanother={() => (palette = randomPalette())}
+		title={random ? m.palette_random() : m.palette_daily()}
+		palette={random ?? daily}
+		onanother={() => (random = randomPalette())}
 	/>
 
 	<a
