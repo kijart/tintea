@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Blend from '@lucide/svelte/icons/blend';
+	import Contrast from '@lucide/svelte/icons/contrast';
 	import House from '@lucide/svelte/icons/house';
 	import Palette from '@lucide/svelte/icons/palette';
 	import Settings from '@lucide/svelte/icons/settings';
@@ -16,6 +17,13 @@
 			href: resolve('transition/'),
 			label: m.nav_transition(),
 			Icon: Blend,
+			wideOnly: true
+		},
+		{
+			route: '/shade',
+			href: resolve('shade/'),
+			label: m.nav_shade(),
+			Icon: Contrast,
 			wideOnly: true
 		},
 		{ route: '/paints', href: resolve('paints/'), label: m.nav_paints(), Icon: SwatchBook },

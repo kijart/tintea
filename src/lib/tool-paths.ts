@@ -7,6 +7,11 @@ export function combinePath(hex: Hex, harmony: Harmony = 'complementary') {
 	return `combine/?c=${hex.slice(1)}&h=${harmony}` as const;
 }
 
+/** Path, for `resolve()`, that shows the shadows and highlights of a colour. */
+export function shadePath(hex: Hex) {
+	return `shade/?c=${hex.slice(1)}` as const;
+}
+
 export interface TransitionQuery {
 	a: Hex | null;
 	b?: Hex | null;

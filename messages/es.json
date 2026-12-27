@@ -129,5 +129,13 @@
 	"muddy_no_bridge": "Ninguna de las pinturas consideradas lo evitaría.",
 	"muddy_use": "Usar como puente",
 	"sheet_transition": "Empezar una transición",
-	"colour_picker_for": "{label}: selector de color"
+	"colour_picker_for": "{label}: selector de color",
+	"nav_shade": "Sombra y luz",
+	"shade_intro": "Sombras y luces para un color.",
+	"shade_deep_shadow": "Sombra profunda",
+	"shade_shadow": "Sombra",
+	"shade_highlight": "Luz",
+	"shade_bright_highlight": "Luz máxima",
+	"shade_too_light": "Este color es tan claro que algunas luces se verían igual, así que no se muestran.",
+	"shade_too_dark": "Este color es tan oscuro que algunas sombras se verían igual, así que no se muestran."
 }

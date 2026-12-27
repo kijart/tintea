@@ -3,7 +3,7 @@
 	import type { IndexedPaint } from '#lib/catalogue/expand.js';
 	import { colourSheet } from '#lib/colour-sheet.svelte.js';
 	import type { Hex } from '#lib/colour/convert.js';
-	import { combinePath, transitionPath } from '#lib/tool-paths.js';
+	import { combinePath, shadePath, transitionPath } from '#lib/tool-paths.js';
 	import { inventory } from '#lib/inventory/inventory.svelte.js';
 	import { paintDetail } from '#lib/labels.js';
 	import { m } from '#lib/paraglide/messages.js';
@@ -59,6 +59,7 @@
 		<Button variant="outline" href={resolve(transitionPath({ a: hex }))}>
 			{m.sheet_transition()}
 		</Button>
+		<Button variant="outline" href={resolve(shadePath(hex))}>{m.nav_shade()}</Button>
 		<Button variant="outline" onclick={() => colourSheet.close()}>{m.close()}</Button>
 	</div>
 </div>

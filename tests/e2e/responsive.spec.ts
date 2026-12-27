@@ -6,6 +6,8 @@ const paths = [
 	'./combine/?c=2f6fde&h=tetrad',
 	'./transition/',
 	'./transition/?a=c0282d&b=2e8b57&n=9',
+	'./shade/',
+	'./shade/?c=9a1115',
 	'./paints/',
 	'./paints/?view=catalogue&brand=Vallejo',
 	'./settings/'
