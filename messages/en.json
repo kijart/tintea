@@ -93,5 +93,22 @@
 	"paint_mine": "Mine",
 	"paint_equivalents": "Equivalents in other brands",
 	"paint_no_equivalents": "Metallic and transparent paints have no equivalents here, because the swatch is not representative.",
-	"paint_suspect": "The colour in the catalogue looks wrong, so equivalents would not be reliable."
+	"paint_suspect": "The colour in the catalogue looks wrong, so equivalents would not be reliable.",
+	"backup_title": "My paints backup",
+	"backup_hint": "Paints are kept only in this browser, and clearing its data deletes them. An exported file works as a backup and moves the list to another device.",
+	"backup_export": "Export",
+	"backup_import": "Import",
+	"backup_total": "Paints in the file: {count}",
+	"backup_new": "New: {count}",
+	"backup_unavailable": "Not in the catalogue: {count}",
+	"backup_removed": "Paints that will be removed: {count}",
+	"backup_add": "Add to my paints",
+	"backup_replace": "Replace my paints",
+	"backup_replace_confirm": "Replace",
+	"cancel": "Cancel",
+	"backup_error_not_json": "This is not a valid JSON file. Nothing has changed.",
+	"backup_error_not_tintea": "This is not a Tintea backup. Nothing has changed.",
+	"backup_error_newer": "This backup comes from a newer version of Tintea. Update the app and try again.",
+	"backup_error_invalid": "This backup is damaged. Nothing has changed.",
+	"backup_error_too_large": "This file is too large to be a Tintea backup. Nothing has changed."
 }

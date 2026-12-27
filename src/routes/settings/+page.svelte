@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { setMode, userPrefersMode } from 'mode-watcher';
+	import BackupSection from '#lib/components/BackupSection.svelte';
 	import ChoiceGroup from '#lib/components/ChoiceGroup.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { Locale } from '#lib/paraglide/runtime.js';
@@ -35,6 +36,8 @@
 		]}
 		onchange={setMode}
 	/>
+
+	<BackupSection />
 
 	<section aria-labelledby="about" class="space-y-3">
 		<h2 id="about" class="text-xl font-semibold">{m.about_title()}</h2>

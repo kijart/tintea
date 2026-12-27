@@ -93,5 +93,22 @@
 	"paint_mine": "Mía",
 	"paint_equivalents": "Equivalentes en otras marcas",
 	"paint_no_equivalents": "Las pinturas metálicas y transparentes no tienen equivalentes aquí, porque la muestra no es representativa.",
-	"paint_suspect": "El color del catálogo parece incorrecto, así que los equivalentes no serían fiables."
+	"paint_suspect": "El color del catálogo parece incorrecto, así que los equivalentes no serían fiables.",
+	"backup_title": "Copia de mis pinturas",
+	"backup_hint": "Las pinturas solo se guardan en este navegador, y borrar sus datos las elimina. Un archivo exportado sirve de copia y para llevar la lista a otro dispositivo.",
+	"backup_export": "Exportar",
+	"backup_import": "Importar",
+	"backup_total": "Pinturas en el archivo: {count}",
+	"backup_new": "Nuevas: {count}",
+	"backup_unavailable": "No están en el catálogo: {count}",
+	"backup_removed": "Pinturas que se quitarán: {count}",
+	"backup_add": "Añadir a mis pinturas",
+	"backup_replace": "Reemplazar mis pinturas",
+	"backup_replace_confirm": "Reemplazar",
+	"cancel": "Cancelar",
+	"backup_error_not_json": "No es un archivo JSON válido. No ha cambiado nada.",
+	"backup_error_not_tintea": "No es una copia de Tintea. No ha cambiado nada.",
+	"backup_error_newer": "Esta copia es de una versión más nueva de Tintea. Actualiza la app e inténtalo de nuevo.",
+	"backup_error_invalid": "Esta copia está dañada. No ha cambiado nada.",
+	"backup_error_too_large": "El archivo es demasiado grande para ser una copia de Tintea. No ha cambiado nada."
 }
