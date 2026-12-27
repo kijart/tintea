@@ -44,19 +44,25 @@ function shade(base: Hex, level: number): Hex {
 	});
 }
 
-/** Darkest first. Steps that look the same as the one next to them are left out. */
+/** Steps going outwards from the base, without those that look the same as the last one kept. */
+function visibleSteps(base: Hex, steps: RampStep[]): RampStep[] {
+	let last = base;
+	return steps.filter(({ hex }) => {
+		if (difference(hex, last) < VISIBLE) return false;
+		last = hex;
+		return true;
+	});
+}
+
+/** Darkest first. Steps that cannot be told apart are left out. */
 export function shadeRamp(base: Hex): RampStep[] {
-	const [deepShadow, shadow, highlight, brightHighlight] = [-2, -1, 1, 2].map((level) =>
-		shade(base, level)
-	);
-	const differs = (a: Hex, b: Hex) => difference(a, b) >= VISIBLE;
-	return [
-		...(differs(deepShadow, shadow) ? [{ role: 'deepShadow' as const, hex: deepShadow }] : []),
-		...(differs(shadow, base) ? [{ role: 'shadow' as const, hex: shadow }] : []),
-		{ role: 'base', hex: base },
-		...(differs(highlight, base) ? [{ role: 'highlight' as const, hex: highlight }] : []),
-		...(differs(brightHighlight, highlight)
-			? [{ role: 'brightHighlight' as const, hex: brightHighlight }]
-			: [])
-	];
+	const shadows = visibleSteps(base, [
+		{ role: 'shadow', hex: shade(base, -1) },
+		{ role: 'deepShadow', hex: shade(base, -2) }
+	]);
+	const highlights = visibleSteps(base, [
+		{ role: 'highlight', hex: shade(base, 1) },
+		{ role: 'brightHighlight', hex: shade(base, 2) }
+	]);
+	return [...shadows.reverse(), { role: 'base', hex: base }, ...highlights];
 }

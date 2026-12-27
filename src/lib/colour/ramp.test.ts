@@ -48,10 +48,15 @@ describe('shadeRamp', () => {
 		for (const { hex } of shadeRamp('#808080')) expect(toOklch(hex).c).toBeLessThan(0.01);
 	});
 
+	it('keeps a step that differs from the base, even when the one between does not', () => {
+		expect(roles('#e0dfcd')).toEqual(['deepShadow', 'shadow', 'base', 'brightHighlight']);
+		expect(roles('#eae9cb')).toContain('brightHighlight');
+	});
+
 	it('leaves out steps that look the same', () => {
 		expect(roles('#fafafa')).toEqual(['deepShadow', 'shadow', 'base']);
 		expect(roles('#ffffff')).toEqual(['deepShadow', 'shadow', 'base']);
-		expect(roles('#101010')).toEqual(['base', 'highlight', 'brightHighlight']);
+		expect(roles('#0a0a0a')).toEqual(['base', 'highlight', 'brightHighlight']);
 		expect(roles('#000000')).toEqual(['base', 'highlight', 'brightHighlight']);
 	});
 });
