@@ -14,7 +14,7 @@ export default defineConfig({
 					runes: ({ filename }) =>
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
-				adapter: adapter(),
+				adapter: adapter({ fallback: '404.html' }),
 				// Relative paths break pages served from another page's cached shell.
 				paths: { base: '/tintea', relative: false }
 			},
