@@ -28,3 +28,16 @@ test.describe('in Spanish', () => {
 		await expect(page.getByRole('link', { name: 'Ir a Inicio' })).toBeVisible();
 	});
 });
+
+test.describe('without a service worker', () => {
+	test.use({ serviceWorkers: 'block' });
+
+	test('answers a first visit to an unknown address', async ({ page }) => {
+		// GitHub Pages answers with this file. The preview server renders its own page instead.
+		await page.route('**/nope/', (route) =>
+			route.fulfill({ status: 404, path: 'build/404.html', contentType: 'text/html' })
+		);
+		await page.goto('./nope/');
+		await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+	});
+});
