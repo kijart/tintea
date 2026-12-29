@@ -46,6 +46,11 @@
 		<p>{m.about_privacy()}</p>
 		<p>{m.about_brands()}</p>
 		<ul class="flex flex-wrap gap-x-6">
+			<li>
+				<a class={link} href="{repository}/releases/tag/{__APP_VERSION__}">
+					{m.about_version({ version: __APP_VERSION__ })}
+				</a>
+			</li>
 			<li><a class={link} href={repository}>{m.about_source()}</a></li>
 			<li>
 				<a class={link} href="{repository}/blob/main/THIRD_PARTY_NOTICES.md">

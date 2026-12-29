@@ -16,6 +16,7 @@
 	"about_accuracy": "Los colores en pantalla son aproximados. Siempre conviene hacer una prueba antes de pintar.",
 	"about_privacy": "Sin cuentas, cookies ni analítica. Todo se queda en este dispositivo y funciona sin conexión.",
 	"about_brands": "Las marcas solo sirven para identificar las pinturas. Tintea no tiene relación con ningún fabricante.",
+	"about_version": "Versión {version}",
 	"about_source": "Código fuente",
 	"about_licences": "Datos y licencias",
 	"error_not_found": "Página no encontrada",

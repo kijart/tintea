@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import packageJson from '../../package.json' with { type: 'json' };
 import { expectAccessible } from './accessibility';
 
 test('navigates between sections and marks the current one', async ({ page }) => {
@@ -40,6 +41,14 @@ test('keeps the chosen theme after a reload', async ({ page }) => {
 	await page.reload();
 	await expect(page.locator('html')).toHaveClass(/dark/);
 	await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked();
+});
+
+test('shows the version, linked to its release notes', async ({ page }) => {
+	await page.goto('./settings/');
+	await expect(page.getByRole('link', { name: `Version ${packageJson.version}` })).toHaveAttribute(
+		'href',
+		`https://github.com/kijart/tintea/releases/tag/${packageJson.version}`
+	);
 });
 
 test('lets keyboard users skip the navigation', async ({ page }) => {

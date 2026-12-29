@@ -3,8 +3,10 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-static';
 import { withPwa } from '@vite-pwa/sveltekit';
+import packageJson from './package.json' with { type: 'json' };
 
 export default defineConfig({
+	define: { __APP_VERSION__: JSON.stringify(packageJson.version) },
 	plugins: [
 		tailwindcss(),
 		withPwa(
