@@ -1,0 +1,46 @@
+name: Bug report
+description: Something looks wrong or does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems are reported privately instead: see the [security policy](https://github.com/kijart/tintea/security/policy).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What the app shows or does, and what was expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The address of the page helps, because it includes the chosen colours.
+      placeholder: |
+        1. Open Combine
+        2. Search for "Mephiston Red"
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown in Settings, under About.
+      placeholder: '0.1.0'
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: And whether the app is installed.
+      placeholder: 'Pixel 7, Chrome, installed'
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot

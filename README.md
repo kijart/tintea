@@ -1,8 +1,22 @@
 # Tintea
 
+[![Version](https://img.shields.io/github/v/release/kijart/tintea?label=version)](https://github.com/kijart/tintea/releases) [![CI](https://img.shields.io/github/actions/workflow/status/kijart/tintea/ci.yml?branch=main&label=CI)](https://github.com/kijart/tintea/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Web app that helps painters choose colours that work together, mapped to real paints. It works offline and is available in English and Spanish.
 
+**[Open Tintea](https://kijart.github.io/tintea/)**
+
 Status: early development.
+
+## Installation
+
+Tintea runs in the browser, and can also be installed like an app from the address above:
+
+- **Android (Chrome):** menu, then "Add to home screen" or "Install app".
+- **iPhone and iPad (Safari):** share button, then "Add to Home Screen".
+- **Computer (Chrome or Edge):** install icon in the address bar.
+
+New versions are offered inside the app. The installed version is shown in Settings, under About.
 
 ## Features
 
@@ -22,7 +36,9 @@ Combinations use a painter's colour wheel, where red opposes green and blue oppo
 
 There are no accounts, cookies, analytics or third-party requests. Preferences and owned paints stay in the browser.
 
-Clearing the browser data also deletes the list of owned paints. Settings can export it to a file, which works as a backup and moves the list to another device.
+The published site is hosted on GitHub Pages, and [GitHub logs the IP addresses of visitors](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
+
+Clearing the browser data also deletes the list of owned paints. Browsers store data per domain, so this includes clearing the data of any other site under `kijart.github.io`. Settings can export it to a file, which works as a backup and moves the list to another device.
 
 ## Limitations
 
@@ -49,7 +65,7 @@ npm run dev
 | `npm run catalogue:import` | Regenerate the paint catalogue                         |
 | `npm run icons`            | Regenerate the app icons from `static/icon.svg`        |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for languages, paint corrections and conventions.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for languages, paint corrections, conventions and releases. Security problems are reported as described in [SECURITY.md](SECURITY.md).
 
 ## Credits
 

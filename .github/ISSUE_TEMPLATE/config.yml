@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/kijart/tintea/security/advisories/new
+    about: Reported privately, as described in the security policy.
+  - name: Correct a paint
+    url: https://github.com/kijart/tintea/blob/main/CONTRIBUTING.md#correcting-a-paint
+    about: Wrong colours and finishes go straight to a pull request. The guide lists the steps.
+  - name: Add a language
+    url: https://github.com/kijart/tintea/blob/main/CONTRIBUTING.md#adding-a-language
+    about: New languages go straight to a pull request. The guide lists the steps.
