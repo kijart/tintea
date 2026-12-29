@@ -64,5 +64,6 @@ Paint identifiers are permanent, so changes to their format are not accepted.
 
 - [release-please](https://github.com/googleapis/release-please) keeps a release pull request open with the next version and its changelog, worked out from the commit types: `feat` raises the minor version, `fix` and `perf` the patch, and a `!` the major. Until `1.0.0`, a `!` raises the minor version.
 - Merging that pull request tags the version, publishes a GitHub release and, once the browser tests pass, deploys the site to <https://kijart.github.io/tintea/>. Other changes in `main` stay unpublished until the next release.
+- If the build or the deployment fails, "Re-run failed jobs" repeats it. "Re-run all jobs" does not, because the release already exists by then.
 - release-please runs as a GitHub App, set in the repository variable `RELEASE_APP_CLIENT_ID` and the secret `RELEASE_APP_PRIVATE_KEY`, with write access to contents and pull requests. Pull requests opened with the default token would not run the checks.
-- Dependabot opens weekly pull requests for GitHub Actions and npm packages. Minor and patch updates are grouped, and majors come one by one.
+- Dependabot opens weekly pull requests for GitHub Actions and npm packages. Minor and patch updates are grouped, and majors come one by one. Types other than `feat`, `fix`, `perf` and `revert` do not open a release, so a security update that has to reach the site is merged with a `fix` title.
