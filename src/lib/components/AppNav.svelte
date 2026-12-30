@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Blend from '@lucide/svelte/icons/blend';
 	import Contrast from '@lucide/svelte/icons/contrast';
@@ -35,7 +35,10 @@
 	aria-label={m.nav_label()}
 	class="fixed inset-x-0 bottom-0 z-10 border-t bg-background pb-[env(safe-area-inset-bottom)] lg:sticky lg:top-0 lg:h-dvh lg:border-t-0 lg:border-r lg:p-4"
 >
-	<p class="mb-6 hidden px-3 text-xl font-semibold lg:block" aria-hidden="true">Tintea</p>
+	<p class="mb-6 hidden items-center gap-2 px-3 text-xl font-semibold lg:flex" aria-hidden="true">
+		<img src={asset('favicon.svg')} alt="" class="size-7" />
+		Tintea
+	</p>
 	<ul class="grid auto-cols-fr grid-flow-col lg:grid-flow-row lg:gap-1">
 		{#each sections as { route, href, label, Icon, wideOnly } (route)}
 			<li class={wideOnly ? 'hidden lg:block' : undefined}>

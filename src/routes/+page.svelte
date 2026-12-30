@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import Blend from '@lucide/svelte/icons/blend';
 	import Contrast from '@lucide/svelte/icons/contrast';
 	import PaletteIcon from '@lucide/svelte/icons/palette';
@@ -48,7 +48,10 @@
 
 <svelte:head><title>Tintea</title></svelte:head>
 
-<h1 class="text-3xl font-semibold">Tintea</h1>
+<h1 class="flex items-center gap-2 text-3xl font-semibold">
+	<img src={asset('favicon.svg')} alt="" class="size-9 lg:hidden" />
+	Tintea
+</h1>
 <p class="mt-1 text-muted-foreground">{m.app_tagline()}</p>
 
 <div class="mt-6 space-y-6">

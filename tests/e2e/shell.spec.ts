@@ -22,6 +22,22 @@ test('lists every tool on large screens, and four sections on phones', async ({ 
 	await expect(links).toHaveText(['Home', 'Combine', 'My paints', 'Settings']);
 });
 
+test('shows the logo once, in the side rail or in the title of Home', async ({ page }) => {
+	const logo = page.locator('img[src$="favicon.svg"]').filter({ visible: true });
+	const loaded = () => logo.evaluate((image: HTMLImageElement) => image.naturalWidth > 0);
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await page.goto('./');
+	await expect(page.getByRole('navigation').locator(logo)).toHaveCount(1);
+	await expect(logo).toHaveCount(1);
+	await expect.poll(loaded).toBe(true);
+	await page.setViewportSize({ width: 375, height: 800 });
+	await expect(page.getByRole('heading', { level: 1, name: 'Tintea' }).locator(logo)).toHaveCount(
+		1
+	);
+	await expect(logo).toHaveCount(1);
+	await expect.poll(loaded).toBe(true);
+});
+
 test('keeps the chosen language after a reload', async ({ page }) => {
 	await page.goto('./settings/');
 	await page.getByRole('radio', { name: 'Español' }).check();
