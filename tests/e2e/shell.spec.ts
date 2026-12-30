@@ -67,6 +67,16 @@ test('shows the version, linked to its release notes', async ({ page }) => {
 	);
 });
 
+test('opens the links of About in a new tab, and says so', async ({ page }) => {
+	await page.goto('./settings/');
+	const links = page.getByRole('region', { name: 'About' }).getByRole('link');
+	await expect(links).toHaveCount(3);
+	for (const link of await links.all()) {
+		await expect(link).toHaveAttribute('target', '_blank');
+		await expect(link).toHaveAccessibleName(/\(opens in a new tab\)$/);
+	}
+});
+
 test('lets keyboard users skip the navigation', async ({ page }) => {
 	await page.goto('./');
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

@@ -22,6 +22,7 @@
 	"error_not_found": "Page not found",
 	"error_other": "Something went wrong",
 	"error_home": "Go to Home",
+	"opens_new_tab": "(opens in a new tab)",
 	"update_available": "A new version is available.",
 	"update_action": "Update",
 	"dismiss": "Dismiss",
