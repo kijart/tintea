@@ -65,7 +65,7 @@ Paint identifiers are permanent, so changes to their format are not accepted.
 ## Releases and dependencies
 
 - [release-please](https://github.com/googleapis/release-please) keeps a release pull request open with the next version and its changelog, worked out from the commit types: `feat` raises the minor version, `fix` and `perf` the patch, and a `!` the major. Until `1.0.0`, a `!` raises the minor version.
-- Merging that pull request tags the version, publishes a GitHub release and, once the browser tests pass, deploys the site to <https://kijart.github.io/tintea/>. Other changes in `main` stay unpublished until the next release.
-- If the build or the deployment fails, "Re-run failed jobs" repeats it. "Re-run all jobs" does not, because the release already exists by then.
-- release-please runs as a GitHub App, set in the repository variable `RELEASE_APP_CLIENT_ID` and the secret `RELEASE_APP_PRIVATE_KEY`, with write access to contents and pull requests. Pull requests opened with the default token would not run the checks.
+- Merging that pull request tags the version and publishes a GitHub release. The tag starts the Pages workflow, which builds the site and deploys it to <https://kijart.github.io/tintea/>. It does not repeat the tests, so the release pull request is merged only once CI passes. Other changes in `main` stay unpublished until the next release.
+- The Pages workflow can also be run by hand on a tag, to repeat a failed deployment or go back to an earlier version. Run on a branch, it publishes nothing.
+- release-please runs as a GitHub App, set in the repository variable `RELEASE_APP_CLIENT_ID` and the secret `RELEASE_APP_PRIVATE_KEY`, with write access to contents and pull requests. Pull requests and tags created with the default token would not start the other workflows.
 - Dependabot opens weekly pull requests for GitHub Actions and npm packages. Minor and patch updates are grouped, and majors come one by one. Types other than `feat`, `fix`, `perf` and `revert` do not open a release, so a security update that has to reach the site is merged with a `fix` title.
