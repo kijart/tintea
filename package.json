@@ -51,7 +51,7 @@
 		"fake-indexeddb": "^6.2.9",
 		"globals": "^17.14.0",
 		"idb": "^8.0.4",
-		"magicast": "^0.5.5",
+		"magicast": "^0.6.0",
 		"mode-watcher": "^1.1.0",
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.1.1",
