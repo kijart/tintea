@@ -13,6 +13,8 @@ npm run dev
 
 `npm run verify` runs every check and must pass before a pull request. The first run downloads the browser used by the tests.
 
+The app is served from the root of the domain by default. `BASE_PATH`, read when building and testing, sets another path without a trailing slash. The workflows use `BASE_PATH=/tintea`, as on GitHub Pages.
+
 ## Project layout
 
 | Path                 | Contents                                                                   |

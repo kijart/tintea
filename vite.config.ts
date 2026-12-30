@@ -5,6 +5,9 @@ import adapter from '@sveltejs/adapter-static';
 import { withPwa } from '@vite-pwa/sveltekit';
 import packageJson from './package.json' with { type: 'json' };
 
+// Path the site is served from, without a trailing slash. Empty for the root of a domain.
+const base = (process.env.BASE_PATH ?? '') as '' | `/${string}`;
+
 export default defineConfig({
 	define: { __APP_VERSION__: JSON.stringify(packageJson.version) },
 	plugins: [
@@ -18,15 +21,15 @@ export default defineConfig({
 				},
 				adapter: adapter({ fallback: '404.html' }),
 				// Relative paths break pages served from another page's cached shell.
-				paths: { base: '/tintea', relative: false }
+				paths: { base, relative: false }
 			},
 			{
 				registerType: 'prompt',
 				manifest: {
 					name: 'Tintea',
 					short_name: 'Tintea',
-					start_url: '/tintea/',
-					scope: '/tintea/',
+					start_url: `${base}/`,
+					scope: `${base}/`,
 					display: 'standalone',
 					theme_color: '#1E1B2E',
 					background_color: '#1E1B2E',

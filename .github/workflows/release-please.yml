@@ -57,6 +57,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Playwright builds the site before testing it, so the tested files are the ones deployed.
       - run: npx playwright test
+        env:
+          BASE_PATH: /tintea
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: build

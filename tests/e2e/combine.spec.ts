@@ -41,7 +41,7 @@ test('changes harmony without adding history entries', async ({ page }) => {
 	await expect(page).toHaveURL(/c=e02020&h=tetrad/);
 	await expect(results(page).getByRole('heading', { level: 3 })).toHaveCount(4);
 	await page.goBack();
-	await expect(page).toHaveURL(/\/tintea\/$/);
+	await expect(page).toHaveURL('./');
 });
 
 test('finds a paint by name with the keyboard', async ({ page }) => {

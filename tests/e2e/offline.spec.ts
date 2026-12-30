@@ -6,7 +6,7 @@ test('works offline, including colour links', async ({ page, context }) => {
 	await expect
 		.poll(() =>
 			page.evaluate(async () =>
-				Boolean(await caches.match('/tintea/catalogue.json', { ignoreSearch: true }))
+				Boolean(await caches.match('catalogue.json', { ignoreSearch: true }))
 			)
 		)
 		.toBe(true);
