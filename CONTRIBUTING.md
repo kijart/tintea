@@ -57,7 +57,7 @@ Paint identifiers are permanent, so changes to their format are not accepted.
 
 ## Conventions
 
-- Code, documentation and commits are written in English.
+- Code, documentation and commits are written in English, with British spelling (`colour`, `grey`). Names set by CSS or a library, such as `color`, keep theirs.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) with a single-line message.
 - Changes in behaviour include a test.
 - One change per branch and pull request.
