@@ -23,6 +23,9 @@ updates:
       # SvelteKit needs the JavaScript compiler API, which TypeScript 7 does not have.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # @vite-pwa/sveltekit only accepts magicast 0.5.
+      - dependency-name: magicast
+        versions: ['0.6.x']
     groups:
       npm:
         patterns: ['*']
