@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/kijart/tintea/compare/0.1.0...0.1.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* link the manifest so the app can be installed ([#5](https://github.com/kijart/tintea/issues/5)) ([8861b75](https://github.com/kijart/tintea/commit/8861b75fa4500a8c397067736e59c543c3feb2d5))
+
 ## 0.1.0 (2026-12-31)
 
 
