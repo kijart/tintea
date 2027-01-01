@@ -23,6 +23,35 @@ test('shows shadows and highlights with paints', async ({ page }) => {
 	await expectAccessible(page);
 });
 
+test('shows search results without overlaps', async ({ page }) => {
+	await page.goto('./shade/');
+	await page.getByRole('combobox', { name: 'Paint or hex code' }).fill('blue');
+	const options = page.getByRole('option');
+	await expect(options.nth(10)).toBeAttached();
+	const overflowing = await options.evaluateAll(
+		(all) =>
+			all.filter((option) => {
+				const box = option.getBoundingClientRect();
+				return [...option.children].some((child) => {
+					const { top, bottom } = child.getBoundingClientRect();
+					return top < box.top || bottom > box.bottom;
+				});
+			}).length
+	);
+	expect(overflowing).toBe(0);
+});
+
+test('keeps the highlighted search result in view with the keyboard', async ({ page }) => {
+	await page.goto('./shade/');
+	const input = page.getByRole('combobox', { name: 'Paint or hex code' });
+	await input.fill('blue');
+	const options = page.getByRole('option');
+	await expect(options.nth(10)).toBeAttached();
+	for (let i = 0; i < 10; i++) await input.press('ArrowDown');
+	await expect(options.nth(10)).toHaveAttribute('data-highlighted');
+	await expect(options.nth(10)).toBeInViewport({ ratio: 0.9 });
+});
+
 test('explains missing highlights and shadows', async ({ page }) => {
 	await page.goto('./shade/?c=ffffff');
 	await expect(steps(page)).toHaveCount(3);
