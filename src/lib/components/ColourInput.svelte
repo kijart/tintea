@@ -76,47 +76,49 @@
 				<Combobox.Portal>
 					<Combobox.Content
 						sideOffset={4}
-						class="z-50 max-h-[min(20rem,var(--bits-combobox-content-available-height))] w-(--bits-combobox-anchor-width) overflow-y-auto rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-md"
+						class="z-50 max-h-[min(20rem,var(--bits-combobox-content-available-height))] w-(--bits-combobox-anchor-width) overflow-hidden rounded-lg border bg-popover text-sm text-popover-foreground shadow-md"
 					>
-						{#if typedHex}
-							<Combobox.Item
-								value={typedHex}
-								label={typedHex}
-								class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md p-2 data-highlighted:bg-muted"
-							>
-								{@render option(typedHex, typedHex, '')}
-							</Combobox.Item>
-						{/if}
-						{#each found as paint (paint.id)}
-							<Combobox.Item
-								value={paint.id}
-								label={paint.name}
-								class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md p-2 data-highlighted:bg-muted"
-							>
-								{@render option(
-									paint.hex,
-									paint.name,
-									[
-										paintDetail(paint),
-										inventory.owned.has(paint.id) && m.paint_mine(),
-										paint.kind !== 'opaque' && m.swatch_not_representative()
-									]
-										.filter(Boolean)
-										.join(' · ')
-								)}
-							</Combobox.Item>
-						{/each}
-						{#if !typedHex && found.length === 0}
-							<p class="p-3 text-muted-foreground">
-								{#if catalogue.status === 'ready'}
-									{m.colour_input_no_results()}
-								{:else if catalogue.status === 'error'}
-									{m.paints_unavailable()}
-								{:else}
-									{m.paints_loading()}
-								{/if}
-							</p>
-						{/if}
+						<Combobox.Viewport class="p-1">
+							{#if typedHex}
+								<Combobox.Item
+									value={typedHex}
+									label={typedHex}
+									class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md p-2 data-highlighted:bg-muted"
+								>
+									{@render option(typedHex, typedHex, '')}
+								</Combobox.Item>
+							{/if}
+							{#each found as paint (paint.id)}
+								<Combobox.Item
+									value={paint.id}
+									label={paint.name}
+									class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md p-2 data-highlighted:bg-muted"
+								>
+									{@render option(
+										paint.hex,
+										paint.name,
+										[
+											paintDetail(paint),
+											inventory.owned.has(paint.id) && m.paint_mine(),
+											paint.kind !== 'opaque' && m.swatch_not_representative()
+										]
+											.filter(Boolean)
+											.join(' · ')
+									)}
+								</Combobox.Item>
+							{/each}
+							{#if !typedHex && found.length === 0}
+								<p class="p-3 text-muted-foreground">
+									{#if catalogue.status === 'ready'}
+										{m.colour_input_no_results()}
+									{:else if catalogue.status === 'error'}
+										{m.paints_unavailable()}
+									{:else}
+										{m.paints_loading()}
+									{/if}
+								</p>
+							{/if}
+						</Combobox.Viewport>
 					</Combobox.Content>
 				</Combobox.Portal>
 			{/if}
