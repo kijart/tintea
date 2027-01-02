@@ -4,10 +4,8 @@
 	import type { Palette } from '#lib/colour/palette.js';
 	import { combinePath } from '#lib/tool-paths.js';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { greyscale } from '#lib/greyscale.svelte.js';
 	import { harmonyLabels } from '#lib/labels.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import GreyscaleSwitch from './GreyscaleSwitch.svelte';
 	import Swatch from './Swatch.svelte';
 
 	interface Props {
@@ -29,7 +27,7 @@
 					onclick={() => colourSheet.open(hex)}
 					class="focus-overlay block w-full cursor-pointer"
 				>
-					<Swatch hex={greyscale.shown(hex)} class="h-44 rounded-none lg:h-64" />
+					<Swatch {hex} class="h-44 rounded-none lg:h-64" />
 					<span class="block py-2 font-mono text-xs sm:text-sm">{hex}</span>
 				</button>
 			</li>
@@ -40,7 +38,6 @@
 			<h2 id="palette" class="font-semibold">{title}</h2>
 			<p class="text-sm text-muted-foreground">{harmonyLabels[palette.harmony].name()}</p>
 		</div>
-		<GreyscaleSwitch />
 		<Button variant="outline" onclick={onanother}>{m.palette_another()}</Button>
 		<Button href={resolve(combinePath(palette.colours[0], palette.harmony))}>
 			{m.palette_explore()}

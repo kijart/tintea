@@ -23,7 +23,7 @@ New versions are offered inside the app. The installed version is shown in Setti
 - **Combine:** starts from a paint, a hex code or a colour picker, and suggests complementary, split complementary, analogous, triad, tetrad and monochromatic combinations.
 - **Transition:** mixes two colours like paint, in 3 to 9 steps. When the middle would turn muddy, it suggests a paint to go through.
 - **Shade and light:** shadows and highlights that also shift the hue, rather than only adding black or white.
-- **Greys:** any palette or ramp can be viewed in greys to compare its values.
+- **Greys:** transitions, shades and highlights can be viewed in greys to compare how light or dark each step is.
 - **Real paints:** lists the closest paints for every colour, from more than 11,000 paints of 34 brands, with an optional brand filter.
 - **My paints:** a list of the paints at hand, added from the catalogue. Suggestions can be limited to them.
 - **Equivalents:** the closest paints in other brands for any opaque paint.

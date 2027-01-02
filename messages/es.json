@@ -143,5 +143,6 @@
 	"shade_bright_highlight": "Luz máxima",
 	"shade_too_light": "Este color es tan claro que algunas luces se verían igual, así que no se muestran.",
 	"shade_too_dark": "Este color es tan oscuro que algunas sombras se verían igual, así que no se muestran.",
-	"view_greys": "Ver en grises"
+	"greys": "Grises",
+	"greys_hint": "Muestra lo claro u oscuro que es cada paso."
 }

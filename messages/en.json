@@ -143,5 +143,6 @@
 	"shade_bright_highlight": "Bright highlight",
 	"shade_too_light": "This colour is so light that some highlights would look the same, so they are left out.",
 	"shade_too_dark": "This colour is so dark that some shadows would look the same, so they are left out.",
-	"view_greys": "View in greys"
+	"greys": "Greys",
+	"greys_hint": "Shows how light or dark each step is."
 }
