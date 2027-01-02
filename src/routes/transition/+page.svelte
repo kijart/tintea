@@ -3,6 +3,8 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import ArrowUpDown from '@lucide/svelte/icons/arrow-up-down';
+	import { catalogue } from '#lib/catalogue/catalogue.svelte.js';
+	import { isSuggestible } from '#lib/catalogue/match.js';
 	import { parseHex, type Hex } from '#lib/colour/convert.js';
 	import { isMuddy, STEPS } from '#lib/colour/mix.js';
 	import BrandFilter from '#lib/components/BrandFilter.svelte';
@@ -13,6 +15,9 @@
 	import OnlyMineSwitch from '#lib/components/OnlyMineSwitch.svelte';
 	import TransitionSteps from '#lib/components/TransitionSteps.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import { inventory } from '#lib/inventory/inventory.svelte.js';
+	import { paintDetail } from '#lib/labels.js';
+	import { paintFilter } from '#lib/paint-filter.svelte.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import { onlyMine } from '#lib/preferences/only-mine.svelte.js';
 	import { transitionPath, type TransitionQuery } from '#lib/tool-paths.js';
@@ -28,6 +33,17 @@
 			? count
 			: STEPS.default;
 	});
+
+	const ready = $derived(catalogue.status === 'ready' && inventory.status !== 'loading');
+	const bridges = $derived(
+		catalogue.paints.filter((paint) => paint.hex === via && isSuggestible(paint, {}))
+	);
+	const bridge = $derived(
+		bridges.find((paint) => isSuggestible(paint, paintFilter.current)) ??
+			(onlyMine.on ? undefined : bridges[0])
+	);
+	/** The bridge stays in the address, so that it returns when the option is turned off. */
+	const crossed = $derived(onlyMine.on && ready && !bridge ? null : via);
 
 	let title = $state<HTMLElement | null>(null);
 
@@ -92,13 +108,18 @@
 		<section aria-labelledby="result" class="space-y-4">
 			<h2 id="result" bind:this={title} tabindex="-1" class="sr-only">{m.result_title()}</h2>
 			<GreyscaleSwitch />
-			{#if via}
+			{#if crossed}
 				<div class="flex flex-wrap items-center justify-between gap-3">
-					<p>{m.transition_via({ hex: via })}</p>
+					<div>
+						<p>{m.transition_via({ colour: bridge?.name ?? crossed })}</p>
+						{#if bridge}
+							<p class="text-sm text-muted-foreground">{paintDetail(bridge)}</p>
+						{/if}
+					</div>
 					<Button variant="outline" onclick={() => cross(null)}>{m.transition_direct()}</Button>
 				</div>
-				<TransitionSteps {a} b={via} {steps} />
-				<TransitionSteps a={via} {b} {steps} />
+				<TransitionSteps {a} b={crossed} {steps} />
+				<TransitionSteps a={crossed} {b} {steps} />
 			{:else}
 				{#if isMuddy(a, b)}<MuddyNotice {a} {b} onbridge={cross} />{/if}
 				<TransitionSteps {a} {b} {steps} />

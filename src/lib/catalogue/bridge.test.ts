@@ -50,6 +50,14 @@ it('never uses transparent, metallic or suspect paints', () => {
 	}
 });
 
+it.each<[string, Hex]>([
+	['lighter', '#f4ee42'],
+	['darker', '#57460e']
+])('never uses a paint much %s than both ends', (_, hex) => {
+	const best = findBridge(RED, GREEN, paints)!;
+	expect(findBridge(RED, GREEN, [{ ...best, hex }])).toBeNull();
+});
+
 it('searches the whole catalogue in under a second', () => {
 	findBridge(RED, GREEN, paints);
 	const start = performance.now();

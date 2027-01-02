@@ -87,6 +87,36 @@ test('limits paints and the bridge to owned ones', async ({ page }) => {
 	}
 });
 
+test('names the paint of the bridge', async ({ page }) => {
+	await page.goto(`${MUDDY}&via=957a45`);
+	await expect(result(page).getByText('Through Dark Yellow')).toBeVisible();
+	await expect(result(page).getByText('Vallejo · Model Air · 71.025').first()).toBeVisible();
+	await page.goto(`${MUDDY}&via=957a46`);
+	await expect(paints(page).first()).toBeVisible();
+	await expect(result(page).getByText('Through #957a46')).toBeVisible();
+});
+
+test('sets a bridge that is not owned aside while only owned paints are used', async ({ page }) => {
+	await ownPaints(page, [MEPHISTON_RED]);
+	await page.goto(`${MUDDY}&via=957a45`);
+	await expect(steps(page)).toHaveCount(10);
+	const onlyMine = page.getByRole('switch', { name: 'Only my paints' });
+	await onlyMine.check();
+	await expect(steps(page)).toHaveCount(5);
+	await expect(warning(page)).toBeVisible();
+	await onlyMine.uncheck();
+	await expect(steps(page)).toHaveCount(10);
+});
+
+test('keeps an owned bridge while only owned paints are used', async ({ page }) => {
+	await ownPaints(page, [MEPHISTON_RED, 'vallejo/model-air/71-025/dark-yellow']);
+	await page.goto(`${MUDDY}&via=957a45`);
+	await page.getByRole('switch', { name: 'Only my paints' }).check();
+	await expect(result(page).getByText('No close paint').first()).toBeVisible();
+	await expect(result(page).getByText('Through Dark Yellow')).toBeVisible();
+	await expect(steps(page)).toHaveCount(10);
+});
+
 test('only shows a paint for a step when it is close', async ({ page }) => {
 	await page.goto(CLEAN);
 	await expect(paints(page).first()).toBeVisible();
