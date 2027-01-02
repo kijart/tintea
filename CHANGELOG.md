@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/kijart/tintea/compare/0.1.1...0.2.0) (2027-01-02)
+
+
+### Features
+
+* show greys with a switch, only in ramps and transitions ([#9](https://github.com/kijart/tintea/issues/9)) ([2779880](https://github.com/kijart/tintea/commit/27798802a9d48d36ad2d460b92c51250444377b8))
+
+
+### Bug Fixes
+
+* improve bridges and the highlights of yellows ([#10](https://github.com/kijart/tintea/issues/10)) ([754d218](https://github.com/kijart/tintea/commit/754d2185785a47ae72fb552338cf842ff08b57ec))
+* keep search results readable and in view ([#7](https://github.com/kijart/tintea/issues/7)) ([c125f8b](https://github.com/kijart/tintea/commit/c125f8b4fbbb872c8c0ae662ef7a0fe5a9f8e050))
+
 ## [0.1.1](https://github.com/kijart/tintea/compare/0.1.0...0.1.1) (2026-12-31)
 
 
