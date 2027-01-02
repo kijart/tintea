@@ -39,7 +39,8 @@ describe('isMuddy', () => {
 		['red to yellow', '#c0282d', '#f2c832', false],
 		['blue to white', '#1f4fbf', '#ffffff', false],
 		['black to white', '#000000', '#ffffff', false],
-		['equal colours', '#c0282d', '#c0282d', false]
+		['equal colours', '#c0282d', '#c0282d', false],
+		['warm grey to cool grey', '#8f857a', '#7a858f', false]
 	])('%s', (_, a, b, expected) => {
 		expect(isMuddy(a, b)).toBe(expected);
 		expect(isMuddy(b, a)).toBe(expected);
