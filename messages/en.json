@@ -125,7 +125,7 @@
 	"transition_swap": "Swap",
 	"transition_steps": "Steps",
 	"transition_share": "{from}% / {to}%",
-	"transition_via": "Through {hex}",
+	"transition_via": "Through {colour}",
 	"transition_direct": "Remove the bridge",
 	"transition_approximate": "Mixes and proportions are approximate: real pigments vary.",
 	"muddy_title": "The middle turns muddy",

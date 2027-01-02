@@ -125,7 +125,7 @@
 	"transition_swap": "Intercambiar",
 	"transition_steps": "Pasos",
 	"transition_share": "{from} % / {to} %",
-	"transition_via": "Pasando por {hex}",
+	"transition_via": "Pasando por {colour}",
 	"transition_direct": "Quitar el puente",
 	"transition_approximate": "Las mezclas y las proporciones son aproximadas: los pigmentos reales varían.",
 	"muddy_title": "El centro se ensucia",
