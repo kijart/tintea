@@ -13,7 +13,6 @@ const RED = 0;
 const YELLOW = 120;
 const BLUE_VIOLET = 270;
 const HUE_STEP = 10;
-const LIGHTEST = 0.97;
 /** Closer colours cannot be told apart. */
 const VISIBLE = 2;
 
@@ -32,7 +31,7 @@ function shift(hue: number, target: number, degrees: number): number {
 function shade(base: Hex, level: number): Hex {
 	const { l, c, h } = toOklch(base);
 	const steps = Math.abs(level);
-	const lightness = level < 0 ? l * (1 - 0.2 * steps) : l + Math.max(0, LIGHTEST - l) * 0.3 * steps;
+	const lightness = level < 0 ? l * (1 - 0.2 * steps) : l + (1 - l) * 0.3 * steps;
 	if (isNeutral(base)) return fromOklch({ l: lightness, c, h });
 
 	const hue = toPainterHue(h);
